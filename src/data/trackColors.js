@@ -5,5 +5,6 @@ export const trackColors = {
   stats: 'bg-[#e6dcf3]',
   eda: 'bg-[#f6e3b4]',
   ml: 'bg-[#cfe3f5]',
+  llm: 'bg-[#dadcf2]',
   de: 'bg-[#dcead9]',
 }

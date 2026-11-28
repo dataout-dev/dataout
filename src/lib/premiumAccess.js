@@ -21,3 +21,4 @@ export const gitTierKey = (tierId) => `git:tier:${tierId}`
 export const statsTierKey = (tierId) => `stats:tier:${tierId}`
 export const edaProjectKey = (projectId) => `eda:project:${projectId}`
 export const mlProjectKey = (projectId) => `ml:project:${projectId}`
+export const llmTierKey = (tierId) => `llm:tier:${tierId}`

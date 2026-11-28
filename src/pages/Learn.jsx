@@ -5,6 +5,7 @@ import { gitLessons } from '../data/git/index.js'
 import { statsLessons } from '../data/stats/index.js'
 import { edaLessons, edaProjects } from '../data/eda/index.js'
 import { mlLessons, mlProjects } from '../data/ml/index.js'
+import { llmLessons } from '../data/llm/index.js'
 import { trackColors } from '../data/trackColors'
 import { Sparkles, Database, CodeIcon, GitBranch, BarChart, Eye, Award, Table, Check, ArrowRight } from '../components/icons'
 
@@ -15,6 +16,7 @@ const trackIcons = {
   stats: BarChart,
   eda: Eye,
   ml: Award,
+  llm: Sparkles,
   de: Table,
 }
 
@@ -67,6 +69,14 @@ function Learn() {
       color: trackColors.ml,
       desc: 'The same 8 real datasets, now with a prediction target each — split, fit, evaluate honestly.',
       lessonCount: mlLessons.length + mlProjects.length,
+    },
+    {
+      id: 'llm',
+      name: 'Working with LLMs',
+      available: true,
+      color: trackColors.llm,
+      desc: 'How tokens, embeddings, and sampling actually work, then how to prompt reliably.',
+      lessonCount: llmLessons.length,
     },
     {
       id: 'de',

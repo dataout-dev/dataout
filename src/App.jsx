@@ -41,6 +41,9 @@ const EdaProject = lazy(() => import('./pages/eda/EdaProject'))
 const MlPath = lazy(() => import('./pages/ml/MlPath'))
 const MlLesson = lazy(() => import('./pages/ml/MlLesson'))
 const MlProject = lazy(() => import('./pages/ml/MlProject'))
+const LlmPath = lazy(() => import('./pages/llm/LlmPath'))
+const LlmLesson = lazy(() => import('./pages/llm/LlmLesson'))
+const LlmExam = lazy(() => import('./pages/llm/LlmExam'))
 
 function App() {
   return (
@@ -241,6 +244,36 @@ function App() {
               <ProtectedRoute>
                 <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
                   <MlLesson />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/learn/llm"
+            element={
+              <ProtectedRoute>
+                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the Working with LLMs path...</p>}>
+                  <LlmPath />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/learn/llm/exam/:tier"
+            element={
+              <ProtectedRoute>
+                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the exam...</p>}>
+                  <LlmExam />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/learn/llm/:lessonId"
+            element={
+              <ProtectedRoute>
+                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                  <LlmLesson />
                 </Suspense>
               </ProtectedRoute>
             }

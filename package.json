@@ -15,6 +15,7 @@
     "check:stats": "node scripts/check-stats.mjs",
     "check:eda": "node scripts/check-eda.mjs",
     "check:ml": "node scripts/check-ml.mjs",
+    "check:llm": "node scripts/check-llm.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
