@@ -153,12 +153,13 @@ function LlmPath() {
           <h1 className="font-display font-semibold text-5xl md:text-6xl leading-[1.05] mb-6">
             <span className="text-heading/60">Learn how LLMs work,</span>
             <br />
-            <span className="text-primary-accent">then how to prompt them well.</span>
+            <span className="text-primary-accent">then how to build with them.</span>
           </h1>
 
           <p className="text-body-text max-w-lg leading-relaxed mb-6">
-            Drag sliders to watch tokenization, embeddings, and sampling happen in real time, then learn the
-            prompting techniques that reliably get the output you actually asked for.
+            Drag sliders to watch tokenization, embeddings, and sampling happen in real time, then learn to prompt
+            reliably, call a real API, and understand retrieval and agents — all as read-along lessons, no API key
+            required.
           </p>
 
           <p className="text-sm text-body-text">
@@ -169,10 +170,10 @@ function LlmPath() {
 
       <section className="max-w-4xl mx-auto px-8 pb-24">
         <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Your curriculum</p>
-        <h2 className="font-display font-semibold text-3xl md:text-4xl text-heading mb-2">Two tiers: the mechanics, then the technique.</h2>
+        <h2 className="font-display font-semibold text-3xl md:text-4xl text-heading mb-2">Four tiers: mechanics, then prompting, APIs, and agents.</h2>
         <p className="text-body-text mb-10">
           How LLMs Actually Work is open from the start, with no exam — finish every lesson to unlock Prompting, then
-          pass its exam to complete the path.
+          pass each tier's exam to unlock the next, all the way through to Retrieval and Agents.
         </p>
 
         <div className="flex flex-col gap-14">

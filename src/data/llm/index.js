@@ -1,12 +1,16 @@
 import { llmTiers, llmTierById } from './tiers.js'
 import { foundationsLessons } from './foundations.js'
 import { promptingLessons } from './prompting.js'
+import { apiLessons } from './api.js'
+import { agentsLessons } from './agents.js'
 
 export { llmTiers, llmTierById }
 
 const lessonsByTier = {
   foundations: foundationsLessons,
   prompting: promptingLessons,
+  api: apiLessons,
+  agents: agentsLessons,
 }
 
 export const llmLessons = llmTiers.flatMap((tier) => {

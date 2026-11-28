@@ -75,7 +75,7 @@ function Learn() {
       name: 'Working with LLMs',
       available: true,
       color: trackColors.llm,
-      desc: 'How tokens, embeddings, and sampling actually work, then how to prompt reliably.',
+      desc: 'How tokens, embeddings, and sampling actually work, then prompting, APIs, and agents — read-along.',
       lessonCount: llmLessons.length,
     },
     {

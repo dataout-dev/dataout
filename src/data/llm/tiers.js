@@ -19,6 +19,24 @@ export const llmTiers = [
     color: '#f0dce8',
     examPassPercent: 70,
   },
+  {
+    id: 'api',
+    number: 3,
+    name: 'Building with LLM APIs',
+    tagline: 'Read-along walkthroughs of real API code — calling a model, parsing its response, and building a minimal chat loop.',
+    audience: 'Finish Prompting and pass its exam to unlock this tier.',
+    color: '#d6e8db',
+    examPassPercent: 70,
+  },
+  {
+    id: 'agents',
+    number: 4,
+    name: 'Retrieval and Agents',
+    tagline: 'How retrieval and agent loops actually work, walked through step by step — conceptual, not executed.',
+    audience: 'Finish Building with LLM APIs and pass its exam to unlock this tier.',
+    color: '#f4e3cf',
+    examPassPercent: 70,
+  },
 ]
 
 export const llmTierById = Object.fromEntries(llmTiers.map((t) => [t.id, t]))
