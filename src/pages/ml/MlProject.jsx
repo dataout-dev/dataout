@@ -115,12 +115,14 @@ function VerifyPanel({ project }) {
 function Notebook({ project }) {
   const [notebook, setNotebook] = useState(() => loadProjectNotebook(project))
   const [kernel, setKernel] = useState({ status: 'starting' })
+  const [attempt, setAttempt] = useState(0)
   const [outputs, setOutputs] = useState({})
   const [runningId, setRunningId] = useState(null)
   const session = `ml-project:${project.id}`
 
   useEffect(() => {
     let cancelled = false
+    setKernel({ status: 'starting' })
     ;(async () => {
       try {
         warmUpPython()
@@ -137,7 +139,9 @@ function Notebook({ project }) {
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [project.id])
+  }, [project.id, attempt])
+
+  const retryMount = () => setAttempt((n) => n + 1)
 
   useEffect(() => {
     const timer = setTimeout(() => saveProjectNotebook(project, notebook), 400)
@@ -211,11 +215,23 @@ function Notebook({ project }) {
 
   return (
     <div>
-      {kernel.status === 'starting' && <p className="mb-4 text-sm text-caption">Loading {project.dataset}...</p>}
+      {kernel.status === 'starting' && (
+        <p className="mb-4 flex items-center gap-2 text-sm text-caption">
+          <span className="h-3 w-3 animate-spin rounded-full border-2 border-heading/20 border-t-heading/60" />
+          Loading {project.dataset}...
+        </p>
+      )}
       {kernel.status === 'error' && (
         <div className="mb-4 rounded-xl border border-wrong/20 bg-wrong/5 px-4 py-3 text-sm text-body-text">
           <p className="font-semibold text-heading">The dataset couldn't load.</p>
           <p className="mt-1">{kernel.error}</p>
+          <button
+            type="button"
+            onClick={retryMount}
+            className="mt-3 rounded-lg border border-heading/15 px-3.5 py-1.5 text-sm font-medium text-heading transition-colors hover:bg-heading/5"
+          >
+            Try again
+          </button>
         </div>
       )}
 

@@ -22,6 +22,7 @@ import ExerciseHome from './pages/ExerciseHome'
 import ExercisePage from './pages/ExercisePage'
 import ProtectedRoute from './components/ProtectedRoute'
 import PostLoginRedirect from './components/PostLoginRedirect'
+import RouteLoader from './components/RouteLoader'
 
 const Subscribe = lazy(() => import('./pages/Subscribe'))
 const Playground = lazy(() => import('./pages/Playground'))
@@ -71,7 +72,7 @@ function App() {
             path="/subscribe"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <Subscribe />
                 </Suspense>
               </ProtectedRoute>
@@ -82,7 +83,7 @@ function App() {
             path="/playground/sql"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the playground...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <Playground />
                 </Suspense>
               </ProtectedRoute>
@@ -92,7 +93,7 @@ function App() {
             path="/playground/python"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the playground...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <PythonPlayground />
                 </Suspense>
               </ProtectedRoute>
@@ -102,7 +103,7 @@ function App() {
             path="/learn/python"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the Python path...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <PythonPath />
                 </Suspense>
               </ProtectedRoute>
@@ -112,7 +113,7 @@ function App() {
             path="/learn/python/exam/:tier"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the exam...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <PythonExam />
                 </Suspense>
               </ProtectedRoute>
@@ -122,7 +123,7 @@ function App() {
             path="/learn/python/:lessonId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <PythonLesson />
                 </Suspense>
               </ProtectedRoute>
@@ -132,7 +133,7 @@ function App() {
             path="/learn/git"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the Git path...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <GitPath />
                 </Suspense>
               </ProtectedRoute>
@@ -142,7 +143,7 @@ function App() {
             path="/learn/git/exam/:tier"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the exam...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <GitExam />
                 </Suspense>
               </ProtectedRoute>
@@ -152,7 +153,7 @@ function App() {
             path="/learn/git/:lessonId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <GitLesson />
                 </Suspense>
               </ProtectedRoute>
@@ -162,7 +163,7 @@ function App() {
             path="/learn/stats"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the Statistics path...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <StatsPath />
                 </Suspense>
               </ProtectedRoute>
@@ -172,7 +173,7 @@ function App() {
             path="/learn/stats/exam/:tier"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the exam...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <StatsExam />
                 </Suspense>
               </ProtectedRoute>
@@ -182,7 +183,7 @@ function App() {
             path="/learn/stats/:lessonId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <StatsLesson />
                 </Suspense>
               </ProtectedRoute>
@@ -192,7 +193,7 @@ function App() {
             path="/learn/eda"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the EDA path...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <EdaPath />
                 </Suspense>
               </ProtectedRoute>
@@ -202,7 +203,7 @@ function App() {
             path="/learn/eda/project/:projectId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the project...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <EdaProject />
                 </Suspense>
               </ProtectedRoute>
@@ -212,7 +213,7 @@ function App() {
             path="/learn/eda/:lessonId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <EdaLesson />
                 </Suspense>
               </ProtectedRoute>
@@ -222,7 +223,7 @@ function App() {
             path="/learn/ml"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the Predictive Modeling path...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <MlPath />
                 </Suspense>
               </ProtectedRoute>
@@ -232,7 +233,7 @@ function App() {
             path="/learn/ml/project/:projectId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the project...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <MlProject />
                 </Suspense>
               </ProtectedRoute>
@@ -242,7 +243,7 @@ function App() {
             path="/learn/ml/:lessonId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <MlLesson />
                 </Suspense>
               </ProtectedRoute>
@@ -252,7 +253,7 @@ function App() {
             path="/learn/llm"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the Working with LLMs path...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <LlmPath />
                 </Suspense>
               </ProtectedRoute>
@@ -262,7 +263,7 @@ function App() {
             path="/learn/llm/exam/:tier"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the exam...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <LlmExam />
                 </Suspense>
               </ProtectedRoute>
@@ -272,7 +273,7 @@ function App() {
             path="/learn/llm/:lessonId"
             element={
               <ProtectedRoute>
-                <Suspense fallback={<p className="px-8 py-10 text-sm text-caption">Loading the lesson...</p>}>
+                <Suspense fallback={<RouteLoader />}>
                   <LlmLesson />
                 </Suspense>
               </ProtectedRoute>
