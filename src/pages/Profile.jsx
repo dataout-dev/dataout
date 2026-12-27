@@ -18,30 +18,31 @@ import {
 } from '../lib/badges'
 import {
   ArrowLeft,
-  Award,
-  BarChart,
+  Medal,
+  ChartBar,
   Check,
-  CodeIcon,
+  Code,
   Database,
-  Eye,
+  MagnifyingGlass,
   Folder,
   GitBranch,
   Lock,
-  Pencil,
-  Sparkles,
+  PencilSimple,
+  Sparkle,
+  Target,
   Trophy,
-  UserIcon,
-} from '../components/icons'
+  User,
+} from '@phosphor-icons/react'
 
-const badgeIcons = { award: Award, check: Check, sparkles: Sparkles, trophy: Trophy, folder: Folder }
+const badgeIcons = { award: Medal, check: Check, sparkles: Sparkle, trophy: Trophy, folder: Folder }
 
 const SNAPSHOTS = [
   { subject: 'sql', label: 'SQL', icon: Database, color: '#cfe3f5', iconColor: '#2f6f9e', lessons },
-  { subject: 'python', label: 'Python', icon: CodeIcon, color: '#dcead9', iconColor: '#3f7a4d', lessons: pyLessons },
+  { subject: 'python', label: 'Python', icon: Code, color: '#dcead9', iconColor: '#3f7a4d', lessons: pyLessons },
   { subject: 'git', label: 'Git', icon: GitBranch, color: '#f6dccb', iconColor: '#a05a2c', lessons: gitLessons },
-  { subject: 'stats', label: 'Statistics', icon: BarChart, color: '#e6dcf3', iconColor: '#6b4f8f', lessons: statsLessons },
-  { subject: 'eda', label: 'Exploratory Data Analysis', icon: Eye, color: '#f6e3b4', iconColor: '#8a6d1d', lessons: edaLessons },
-  { subject: 'ml', label: 'Predictive Modeling', icon: Award, color: '#cfe3f5', iconColor: '#2f6f9e', lessons: mlLessons },
+  { subject: 'stats', label: 'Statistics', icon: ChartBar, color: '#e6dcf3', iconColor: '#6b4f8f', lessons: statsLessons },
+  { subject: 'eda', label: 'Exploratory Data Analysis', icon: MagnifyingGlass, color: '#f6e3b4', iconColor: '#8a6d1d', lessons: edaLessons },
+  { subject: 'ml', label: 'Predictive Modeling', icon: Target, color: '#cfe3f5', iconColor: '#2f6f9e', lessons: mlLessons },
   { subject: 'sql-projects', label: 'SQL projects', icon: Folder, color: '#f5d3d3', iconColor: '#9e4a4a', lessons: allProjects, projects: allProjects },
   { subject: 'eda-projects', label: 'EDA projects', icon: Folder, color: '#f6e3b4', iconColor: '#8a6d1d', lessons: edaProjects, projects: edaProjects },
   { subject: 'ml-projects', label: 'Predictive Modeling projects', icon: Folder, color: '#cfe3f5', iconColor: '#2f6f9e', lessons: mlProjects, projects: mlProjects },
@@ -124,40 +125,39 @@ function Profile() {
   }
 
   return (
-    <div className="bg-cream min-h-screen">
-      <section className="relative overflow-hidden border-b border-heading/10">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-10 pb-16">
-          <Link to="/learn" className="inline-flex items-center gap-2 text-sm text-caption hover:text-heading transition-colors mb-10">
+    <div className="redesigned-page bg-cream">
+      <section className="relative overflow-hidden bg-hero-pattern">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28">
+          <Link to="/learn" className="flex w-fit items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-8">
             <ArrowLeft className="h-4 w-4" /> Back to learning
           </Link>
 
           <div className="flex items-start justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Your profile</p>
-              <h1 className="font-display font-semibold text-4xl md:text-5xl text-heading leading-[1.1] mb-3">
+              <p className="landing-caption-3 text-white/70 tracking-widest uppercase mb-3">Your profile</p>
+              <h1 className="landing-heading-3 text-white leading-[1.1] mb-3">
                 Keep going, {displayName}.
               </h1>
-              <p className="text-body-text max-w-md">
+              <p className="landing-body-2 text-white/75 max-w-md leading-relaxed">
                 Your progress is saved here so you can pick up right where you left off.
               </p>
             </div>
-            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-heading/10 text-heading shrink-0">
-              <UserIcon className="h-6 w-6" />
+            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 border border-white/20 text-white shrink-0">
+              <User className="h-6 w-6" />
             </span>
           </div>
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-8 py-14 flex flex-col gap-6">
+      <section className="max-w-4xl mx-auto px-8 pt-16 pb-14 flex flex-col gap-6">
         <div className="bg-surface rounded-2xl border border-heading/10 p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-2">Account</p>
-              <h2 className="text-xl font-semibold text-heading">Your details</h2>
+              <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-2">Account</p>
+              <h2 className="landing-title-1 text-heading">Your details</h2>
             </div>
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-cream text-heading">
-              <UserIcon className="h-5 w-5" />
+              <User className="h-5 w-5" />
             </span>
           </div>
 
@@ -193,7 +193,7 @@ function Profile() {
                 onClick={() => setEditing(true)}
                 className="flex items-center gap-1.5 text-sm font-semibold text-heading px-3 py-2 rounded-lg hover:bg-heading/5 transition-colors"
               >
-                <Pencil className="h-3.5 w-3.5" /> Change
+                <PencilSimple className="h-3.5 w-3.5" /> Change
               </button>
             </div>
           )}
@@ -204,7 +204,7 @@ function Profile() {
         </div>
 
         <div className="bg-surface rounded-2xl border border-heading/10 p-6">
-          <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-4">Learning snapshot</p>
+          <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-4">Learning snapshot</p>
 
           <div className="flex flex-col gap-4">
             {snapshots.map((s) => {
@@ -257,8 +257,8 @@ function Profile() {
         <div className="bg-surface rounded-2xl border border-heading/10 p-6">
           <div className="flex items-end justify-between mb-5">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-2">Badges</p>
-              <h2 className="text-xl font-semibold text-heading">Your achievements</h2>
+              <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-2">Badges</p>
+              <h2 className="landing-title-1 text-heading">Your achievements</h2>
             </div>
             <p className="text-sm text-caption">
               {earnedCount} of {totalBadges} earned
@@ -276,7 +276,7 @@ function Profile() {
                 </div>
                 <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {group.badges.map((badge) => {
-                    const Icon = badgeIcons[badge.icon] || Award
+                    const Icon = badgeIcons[badge.icon] || Medal
                     const [have, need] = badge.progress
                     return (
                       <li

@@ -4,12 +4,34 @@ import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabaseClient'
 import { availablePlaygrounds } from '../data/playgrounds'
 import { availableExerciseSubjects } from '../data/exerciseSubjects'
+import { heroStyle } from '../data/pathColors'
 import { Menu, X } from './icons'
 
 const learnItems = [
   { label: 'SQL', to: '/learn/sql' },
   { label: 'Python', to: '/learn/python' },
 ]
+
+// Routes that carry the bold-blue hero redesign -- the nav overlays transparently
+// on top of the hero here instead of sitting in its own cream bar.
+const HERO_ROUTES = new Set([
+  '/',
+  '/learn',
+  '/playground',
+  '/exercise',
+  '/subscribe',
+  '/learn/sql',
+  '/learn/python',
+  '/learn/git',
+  '/learn/stats',
+  '/learn/eda',
+  '/learn/ml',
+  '/learn/llm',
+  '/about',
+  '/contact',
+  '/profile',
+  '/settings',
+])
 const playgroundItems = availablePlaygrounds.map((p) => ({ label: p.name, to: p.path }))
 const exerciseItems = availableExerciseSubjects.map((s) => ({ label: s.name, to: s.path }))
 
@@ -79,6 +101,12 @@ function Layout() {
   const { pathname } = useLocation()
   const [openOn, setOpenOn] = useState(null)
   const menuOpen = openOn === pathname
+  const onHero = HERO_ROUTES.has(pathname)
+  const pathSubjectId = pathname.startsWith('/learn/') ? pathname.slice('/learn/'.length) : null
+  const navHeroStyle = onHero ? heroStyle(pathSubjectId) : undefined
+  const navLinkClass = onHero
+    ? 'text-white/75 text-sm hover:text-white transition-colors'
+    : 'text-body-text text-sm hover:text-heading transition-colors'
 
   useEffect(() => {
     if (!menuOpen) return
@@ -91,19 +119,28 @@ function Layout() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <nav className="relative flex items-center justify-between px-4 py-4 sm:px-8 border-b border-heading/10">
+      <nav
+        style={navHeroStyle}
+        className={`flex items-center justify-between px-4 py-4 sm:px-8 border-b ${
+          onHero ? 'absolute inset-x-0 top-0 z-30 border-white/10' : 'relative border-heading/10'
+        }`}
+      >
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-heading text-cream text-xs font-semibold font-display">
+          <span
+            className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold font-display ${
+              onHero ? 'bg-white text-hero' : 'bg-heading text-cream'
+            }`}
+          >
             do
           </span>
-          <span className="font-display font-semibold text-heading text-lg">DataOut</span>
+          <span className={`font-display font-semibold text-lg ${onHero ? 'text-white' : 'text-heading'}`}>DataOut</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-8">
-          <Link to="/" className="text-body-text text-sm hover:text-heading transition-colors">Home</Link>
-          <Link to="/learn" className="text-body-text text-sm hover:text-heading transition-colors">Learn</Link>
-          <Link to="/playground" className="text-body-text text-sm hover:text-heading transition-colors">Playground</Link>
-          <Link to="/exercise" className="text-body-text text-sm hover:text-heading transition-colors">Exercise</Link>
+          <Link to="/" className={navLinkClass}>Home</Link>
+          <Link to="/learn" className={navLinkClass}>Learn</Link>
+          <Link to="/playground" className={navLinkClass}>Playground</Link>
+          <Link to="/exercise" className={navLinkClass}>Exercise</Link>
         </div>
 
         <button
@@ -112,30 +149,38 @@ function Layout() {
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg text-heading hover:bg-heading/5 transition-colors"
+          className={`md:hidden flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+            onHero ? 'text-white hover:bg-white/10' : 'text-heading hover:bg-heading/5'
+          }`}
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
 
         <div className="hidden md:flex items-center gap-4">
-          <Link to="/settings" className="text-body-text text-sm hover:text-heading transition-colors">Settings</Link>
+          <Link to="/settings" className={navLinkClass}>Settings</Link>
           {session ? (
             <>
-              <Link to="/subscribe" className="text-body-text text-sm hover:text-heading transition-colors">Subscribe</Link>
-              <Link to="/profile" className="text-body-text text-sm hover:text-heading transition-colors">Profile</Link>
+              <Link to="/subscribe" className={navLinkClass}>Subscribe</Link>
+              <Link to="/profile" className={navLinkClass}>Profile</Link>
               <button
                 onClick={() => supabase.auth.signOut()}
-                className="text-sm font-medium text-heading px-4 py-2 border border-heading/15 rounded-lg hover:bg-heading/5 transition-colors"
+                className={`text-sm font-medium px-4 py-2 border rounded-lg transition-colors ${
+                  onHero
+                    ? 'text-white border-white/25 hover:bg-white/10'
+                    : 'text-heading border-heading/15 hover:bg-heading/5'
+                }`}
               >
                 Sign out
               </button>
             </>
           ) : (
             <>
-              <Link to="/login" className="text-body-text text-sm hover:text-heading transition-colors">Log in</Link>
+              <Link to="/login" className={navLinkClass}>Log in</Link>
               <Link
                 to="/signup"
-                className="text-sm font-semibold px-4 py-2.5 rounded-lg bg-heading text-cream hover:bg-heading/90 transition-colors"
+                className={`text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors ${
+                  onHero ? 'bg-white text-hero hover:bg-white/90' : 'bg-heading text-cream hover:bg-heading/90'
+                }`}
               >
                 Sign up
               </Link>

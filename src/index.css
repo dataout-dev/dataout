@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -13,7 +14,64 @@
   --color-correct: #1f7443;
   --color-wrong: #b23a2d;
   --color-surface: #ffffff;
+  /* Fixed brand blue for the bold hero treatment -- deliberately NOT redefined
+     per data-theme below, so it stays the same regardless of the active theme.
+     Individual path pages override --color-hero/-deep/-page-accent locally
+     (inline style on the page root) so each subject gets its own vivid color;
+     hub pages (Home, Learn, Playground, Exercise, Subscribe) leave these at
+     their defaults below, so they all share one consistent brand blue. */
+  --color-hero: #1d33d6;
+  --color-hero-deep: #1226a3;
+  --color-page-accent: var(--color-hero);
+  --color-page-accent-soft: color-mix(in srgb, var(--color-hero) 16%, white);
   --font-display: 'Fraunces', serif;
+  /* Scoped to the Home page's own landing-page redesign only (see .redesigned-page
+     below) -- every other page keeps --font-display (Fraunces) as before. */
+  --font-redesign: 'Geist', sans-serif;
+}
+
+/* Home page only: the landing-page-design skill's typography system, kept out
+   of the shared Layout (nav/footer) and every other page. Named text styles
+   per the skill's B1 table, each defined once here and applied by name in
+   Home.jsx instead of repeating size/weight utilities inline. */
+.redesigned-page {
+  font-family: var(--font-redesign);
+}
+
+.redesigned-page .landing-heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; }
+.redesigned-page .landing-heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; }
+.redesigned-page .landing-heading-3 { font-size: 2.25rem; line-height: 2.5rem; font-weight: 600; }
+.redesigned-page .landing-heading-4 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; }
+.redesigned-page .landing-heading-5 { font-size: 1.5rem; line-height: 2rem; font-weight: 600; }
+.redesigned-page .landing-heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+
+.redesigned-page .landing-title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+.redesigned-page .landing-title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.redesigned-page .landing-title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.redesigned-page .landing-title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.redesigned-page .landing-title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+
+.redesigned-page .landing-body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.redesigned-page .landing-body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+.redesigned-page .landing-body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+.redesigned-page .landing-body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.redesigned-page .landing-body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.redesigned-page .landing-body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+
+.redesigned-page .landing-button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.redesigned-page .landing-button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+.redesigned-page .landing-button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+.redesigned-page .landing-button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+
+.redesigned-page .landing-caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.redesigned-page .landing-caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.redesigned-page .landing-caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.redesigned-page .landing-caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.redesigned-page .landing-caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+
+@media (max-width: 640px) {
+  .redesigned-page .landing-heading-1 { font-size: 2.75rem; line-height: 1.05; }
+  .redesigned-page .landing-heading-3 { font-size: 1.875rem; line-height: 2.25rem; }
 }
 
 :root[data-theme="electric-sky"] {
@@ -250,6 +308,128 @@
   background-size: 44px 44px;
   -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
   mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+.bg-hero-pattern {
+  --hero-ground: color-mix(in oklab, var(--color-hero-deep) 86%, black);
+  isolation: isolate;
+  background: var(--hero-ground);
+}
+
+/* Path pages: one oversized sign per subject. heroStyle() in
+   src/data/pathColors.js sets --hero-sign, --hero-sign-size and
+   --hero-sign-shift. */
+.bg-hero-pattern::before {
+  content: var(--hero-sign, none);
+  position: absolute;
+  top: 50%;
+  right: max(0px, calc(50% - 760px));
+  z-index: -1;
+  padding-right: 0.06em;
+  translate: 0 var(--hero-sign-shift, -0.64em);
+  font: 600 min(var(--hero-sign-size, 58rem), 110vw) / 1.3 var(--font-display);
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, var(--color-hero-deep) 4%, var(--color-hero) 62%, color-mix(in oklab, var(--color-hero) 72%, white));
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+}
+
+/* Keep the sign out of screen readers where the browser supports it. */
+@supports (content: 'x' / '') {
+  .bg-hero-pattern::before { content: var(--hero-sign, '') / ''; }
+}
+
+/* Main pages: one oversized symbol each, drawn as SVG so it looks the same on
+   every device (typed symbols fall back to emoji or system fonts). The shape is
+   a mask, so it takes the same color gradient as the signs above. */
+.bg-hero-pattern.hero-symbol::before {
+  --symbol-size: 27rem;
+  content: '';
+  top: calc(50% + 36px);
+  right: max(24px, calc(50% - 640px));
+  width: min(var(--symbol-size), 36vw);
+  aspect-ratio: 1;
+  padding: 0;
+  translate: 0 -50%;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.bg-hero-pattern.hero-symbol-home::before {
+  --symbol-size: 30rem;
+  top: 22rem;
+  right: max(16px, calc(50% - 690px));
+  -webkit-mask-image: url('./assets/heroes/home.svg');
+  mask-image: url('./assets/heroes/home.svg');
+}
+
+.bg-hero-pattern.hero-symbol-learn::before {
+  --symbol-size: 29rem;
+  -webkit-mask-image: url('./assets/heroes/learn.svg');
+  mask-image: url('./assets/heroes/learn.svg');
+}
+
+.bg-hero-pattern.hero-symbol-playground::before {
+  -webkit-mask-image: url('./assets/heroes/playground.svg');
+  mask-image: url('./assets/heroes/playground.svg');
+}
+
+.bg-hero-pattern.hero-symbol-exercise::before {
+  --symbol-size: 30rem;
+  -webkit-mask-image: url('./assets/heroes/exercise.svg');
+  mask-image: url('./assets/heroes/exercise.svg');
+}
+
+.bg-hero-pattern.hero-symbol-subscribe::before {
+  --symbol-size: 25rem;
+  top: calc(50% + 14px);
+  right: max(-72px, calc(50% - 584px)); /* centers the star on the sparkle tile */
+  -webkit-mask-image: url('./assets/heroes/subscribe.svg');
+  mask-image: url('./assets/heroes/subscribe.svg');
+}
+
+/* Darkens the strip behind the transparent nav so its links stay readable. */
+.bg-hero-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 150px;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--hero-ground), transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .bg-hero-pattern::before { opacity: 0.4; }
+  .bg-hero-pattern.hero-symbol::before { width: min(var(--symbol-size), 56vw); }
+}
+
+@media (max-width: 640px) {
+  .bg-hero-pattern::before { opacity: 0.24; }
+  .bg-hero-pattern.hero-symbol::before { right: -8vw; width: min(var(--symbol-size), 92vw); }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
 .avatar-stack > * {

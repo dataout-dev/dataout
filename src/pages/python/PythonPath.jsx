@@ -6,18 +6,20 @@ import { useCompletedLessons } from '../../lib/useCompletedLessons'
 import { useSubscription } from '../../lib/useSubscription'
 import { isPremiumKey, isPremiumKeyLocked, pythonTierKey } from '../../lib/premiumAccess'
 import { pythonPlayground } from '../../data/playgrounds'
+import { heroStyle, tierTint } from '../../data/pathColors'
 import PremiumBadge from '../../components/PremiumBadge'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, CodeIcon, Lock, Terminal } from '../../components/icons'
+import Reveal from '../../components/Reveal'
+import { ArrowLeft, ArrowRight, Check, CaretDown, Code, Lock, Terminal } from '@phosphor-icons/react'
 
 const pad = (n) => String(n).padStart(2, '0')
 
 function StatusTag({ completed, unlocked }) {
-  if (completed) return <span className="text-[10px] font-semibold tracking-widest text-correct uppercase">Completed</span>
-  if (unlocked) return <span className="text-[10px] font-semibold tracking-widest text-accent-dark uppercase">Available</span>
-  return <span className="text-[10px] font-semibold tracking-widest text-body-text bg-cream rounded-full px-2 py-0.5 uppercase">Locked</span>
+  if (completed) return <span className="landing-caption-3 tracking-widest text-correct uppercase">Completed</span>
+  if (unlocked) return <span className="landing-caption-3 tracking-widest text-page-accent uppercase">Available</span>
+  return <span className="landing-caption-3 tracking-widest text-body-text bg-cream rounded-full px-2 py-0.5 uppercase">Locked</span>
 }
 
-const kindLabel = { learn: 'Learn-heavy', read: 'Reading', code: 'Practice' }
+const kindLabel = { learn: 'Concepts', read: 'Reading', code: 'Practice' }
 
 function LessonRow({ lesson, completed, unlocked, premiumLocked, tierIsPremium }) {
   const body = (
@@ -28,24 +30,24 @@ function LessonRow({ lesson, completed, unlocked, premiumLocked, tierIsPremium }
             <Check className="h-3.5 w-3.5" />
           </span>
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-heading/15 text-body-text text-[10px] font-medium mt-0.5 shrink-0">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-heading/15 text-body-text landing-caption-3 font-medium mt-0.5 shrink-0">
             {pad(lesson.numberInTier)}
           </span>
         )}
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-0.5">
-            <p className="font-semibold text-heading">{lesson.title}</p>
+            <p className="landing-title-3 text-heading">{lesson.title}</p>
             {tierIsPremium && <PremiumBadge />}
             <StatusTag completed={completed} unlocked={unlocked} />
           </div>
-          <p className="text-sm text-body-text">
+          <p className="landing-body-6 text-body-text">
             {unlocked ? lesson.blurb : premiumLocked ? 'Subscribers only.' : 'Complete the earlier lessons to unlock this one.'}
             <span className="text-caption"> · {kindLabel[lesson.kind]}</span>
           </p>
         </div>
       </div>
       {unlocked ? (
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-heading text-cream shrink-0 group-hover:bg-heading/90 transition-colors">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-page-accent text-cream shrink-0 group-hover:opacity-90 transition-opacity">
           <ArrowRight className="h-4 w-4" />
         </span>
       ) : (
@@ -57,14 +59,14 @@ function LessonRow({ lesson, completed, unlocked, premiumLocked, tierIsPremium }
   return unlocked ? (
     <Link
       to={`/learn/python/${lesson.id}`}
-      className="group flex items-center justify-between gap-4 bg-surface rounded-xl border border-heading/10 px-5 py-4 hover:border-heading/20 transition-colors"
+      className="group flex items-center justify-between gap-4 bg-surface rounded-xl border border-heading/10 px-5 py-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
     >
       {body}
     </Link>
   ) : premiumLocked ? (
     <Link
       to="/subscribe"
-      className="group flex items-center justify-between gap-4 bg-surface rounded-xl border border-heading/10 px-5 py-4 hover:border-heading/20 transition-colors"
+      className="group flex items-center justify-between gap-4 bg-surface rounded-xl border border-heading/10 px-5 py-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
     >
       {body}
     </Link>
@@ -75,7 +77,7 @@ function LessonRow({ lesson, completed, unlocked, premiumLocked, tierIsPremium }
   )
 }
 
-function ExamRow({ tier, completedIds, premiumLocked, tierIsPremium, subscriptionActive }) {
+function ExamRow({ tier, tierIndex, totalTiers, completedIds, premiumLocked, tierIsPremium, subscriptionActive }) {
   const questions = pyExams[tier.id] ?? []
   const points = questions.reduce((sum, q) => sum + q.points, 0)
   const structurallyUnlocked = (isExamUnlocked(tier.id, completedIds) || subscriptionActive) && questions.length > 0
@@ -87,16 +89,16 @@ function ExamRow({ tier, completedIds, premiumLocked, tierIsPremium, subscriptio
   const body = (
     <>
       <div className="flex items-start gap-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-[#1c1c1a]" style={{ backgroundColor: tier.color }}>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl landing-body-6 font-semibold text-neutral-900" style={{ backgroundColor: tierTint(tierIndex, totalTiers) }}>
           {passed ? <Check className="h-4 w-4" /> : '★'}
         </span>
         <div>
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            <p className="font-semibold text-heading">{tier.name} tier exam</p>
+            <p className="landing-title-3 text-heading">{tier.name} tier exam</p>
             {tierIsPremium && <PremiumBadge />}
             <StatusTag completed={passed} unlocked={unlocked} />
           </div>
-          <p className="text-sm text-body-text">
+          <p className="landing-body-6 text-body-text">
             {questions.length === 0
               ? 'The exam for this tier is being written.'
               : unlocked
@@ -108,7 +110,7 @@ function ExamRow({ tier, completedIds, premiumLocked, tierIsPremium, subscriptio
         </div>
       </div>
       {unlocked ? (
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-heading text-cream shrink-0 group-hover:bg-heading/90 transition-colors">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-page-accent text-cream shrink-0 group-hover:opacity-90 transition-opacity">
           <ArrowRight className="h-4 w-4" />
         </span>
       ) : (
@@ -120,14 +122,14 @@ function ExamRow({ tier, completedIds, premiumLocked, tierIsPremium, subscriptio
   return unlocked ? (
     <Link
       to={`/learn/python/exam/${tier.id}`}
-      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 hover:border-heading/30 transition-colors"
+      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/30 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
     >
       {body}
     </Link>
   ) : locked ? (
     <Link
       to="/subscribe"
-      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 hover:border-heading/30 transition-colors"
+      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/30 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
     >
       {body}
     </Link>
@@ -144,51 +146,46 @@ function PythonPath() {
   const doneCount = pyLessons.filter((l) => completedIds.has(l.id)).length
 
   return (
-    <div className="bg-cream">
-      <div className="border-b border-heading/10">
-        <div className="max-w-4xl mx-auto px-8 py-4">
-          <Link to="/learn" className="inline-flex items-center gap-2 text-sm text-body-text hover:text-heading transition-colors">
-            <ArrowLeft className="h-4 w-4" /> All learning paths
-          </Link>
-        </div>
-      </div>
-
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-16 pb-16 grid gap-10 lg:grid-cols-[1fr_300px] lg:items-center">
+    <div className="redesigned-page bg-cream" style={heroStyle('python')}>
+      <section className="relative overflow-hidden bg-hero-pattern">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28 grid gap-10 lg:grid-cols-[1fr_300px] lg:items-center">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-heading bg-surface border border-heading/10 px-3 py-1.5 rounded-full mb-8 shadow-sm">
-              <CodeIcon className="h-3.5 w-3.5 text-primary-accent" />
+            <Link to="/learn" className="flex w-fit items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-8">
+              <ArrowLeft className="h-4 w-4" /> All learning paths
+            </Link>
+
+            <span className="inline-flex items-center gap-2 landing-button-xsm text-white bg-white/10 border border-white/20 px-3 py-1.5 rounded-full mb-8">
+              <Code className="h-3.5 w-3.5" />
               Python
             </span>
 
-            <h1 className="font-display font-semibold text-5xl md:text-6xl leading-[1.05] mb-6">
-              <span className="text-heading/60">Learn Python</span>
+            <h1 className="landing-heading-1 leading-[1.05] mb-6 max-w-[680px]">
+              <span className="text-white">Learn Python</span>
               <br />
-              <span className="text-primary-accent">by writing it.</span>
+              <span className="text-white">by writing it.</span>
             </h1>
 
-            <p className="text-body-text max-w-lg leading-relaxed mb-6">
+            <p className="landing-body-2 text-white/75 max-w-lg leading-relaxed mb-6">
               Patient lessons with examples you can run, practice tests, and challenges on real data. Start with
               Foundations if you are new, or jump into Core Python if you already write code.
             </p>
 
-            <p className="text-sm text-body-text">
-              <span className="font-semibold text-heading">{doneCount}</span> of {pyLessons.length} available lessons complete
+            <p className="landing-body-6 text-white/75">
+              <span className="font-semibold text-white">{doneCount}</span> of {pyLessons.length} available lessons complete
             </p>
           </div>
 
           <Link
             to={pythonPlayground.path}
-            className="group rounded-2xl border border-heading/10 bg-surface p-6 shadow-sm transition-colors hover:border-heading/25"
+            className="group rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-heading/10 text-heading">
+            <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-hero/10 text-hero">
               <Terminal className="h-5 w-5" />
             </span>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-accent-dark">Python playground</p>
-            <p className="mb-2 font-display text-xl font-semibold text-heading">Try it in a notebook.</p>
-            <p className="mb-5 text-sm leading-relaxed text-body-text">Run code in cells with real datasets and libraries such as pandas.</p>
-            <span className="flex items-center gap-1 text-sm font-semibold text-heading">
+            <p className="mb-1 landing-caption-3 uppercase tracking-widest text-hero">Python playground</p>
+            <p className="mb-2 landing-title-1 text-neutral-900">Try it in a notebook.</p>
+            <p className="mb-5 landing-body-6 leading-relaxed text-neutral-700">Run code in cells with real datasets and libraries such as pandas.</p>
+            <span className="flex items-center gap-1 landing-body-6 font-semibold text-neutral-900">
               Open playground
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -196,26 +193,26 @@ function PythonPath() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-8 pb-24">
-        <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Your curriculum</p>
-        <h2 className="font-display font-semibold text-3xl md:text-4xl text-heading mb-2">Six tiers, one path to real Python skill.</h2>
-        <p className="text-body-text mb-10">
+      <section className="max-w-4xl mx-auto px-8 pt-16 pb-24">
+        <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-3">Your curriculum</p>
+        <h2 className="landing-heading-5 text-heading mb-2">Six tiers, one path to real Python skill.</h2>
+        <p className="landing-body-2 text-body-text mb-10">
           Foundations and Core Python are both open, and every lesson in them is unlocked, so you can start anywhere. Finish all of a
           tier's lessons to unlock its exam, and pass the exam to open the next tier.
         </p>
 
         <div className="flex flex-col gap-14">
-          {pyTiers.map((tier) => {
+          {pyTiers.map((tier, tierIndex) => {
             if (tier.soon) {
               return (
-                <div key={tier.id} id={tier.id} className="rounded-2xl p-6 opacity-80" style={{ backgroundColor: tier.color }}>
-                  <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#57534e]">Tier {tier.number} · Coming soon</p>
-                  <h3 className="font-display text-2xl font-semibold text-[#1c1c1a]">{tier.name}</h3>
-                  <p className="mt-1 text-sm text-[#3f3b37]">{tier.tagline}</p>
-                  <p className="mt-3 flex items-center gap-1.5 text-xs text-[#57534e]">
+                <Reveal as="div" key={tier.id} id={tier.id} index={tierIndex} className="rounded-2xl p-6 opacity-80" style={{ backgroundColor: tierTint(tierIndex, pyTiers.length) }}>
+                  <p className="mb-1 landing-caption-3 uppercase tracking-widest text-neutral-700">Tier {tier.number} · Coming soon</p>
+                  <h3 className="landing-heading-6 text-neutral-900">{tier.name}</h3>
+                  <p className="mt-1 landing-body-6 text-neutral-600">{tier.tagline}</p>
+                  <p className="mt-3 flex items-center gap-1.5 landing-caption-5 text-neutral-700">
                     <Lock className="h-3.5 w-3.5" /> {tier.audience}
                   </p>
-                </div>
+                </Reveal>
               )
             }
 
@@ -230,35 +227,35 @@ function PythonPath() {
 
             return (
               <details key={tier.id} id={tier.id} open={tierStartOpen} className="group">
-                <summary className="mb-5 flex cursor-pointer list-none rounded-2xl p-6 [&::-webkit-details-marker]:hidden" style={{ backgroundColor: tier.color }}>
+                <Reveal as="summary" index={tierIndex} className="mb-5 flex cursor-pointer list-none rounded-2xl p-6 [&::-webkit-details-marker]:hidden" style={{ backgroundColor: tierTint(tierIndex, pyTiers.length) }}>
                   <div className="flex w-full flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#57534e]">
+                      <p className="mb-1 landing-caption-3 uppercase tracking-widest text-neutral-700">
                         Tier {tier.number}
                         {tier.entry ? ' · Open from the start' : ''}
                       </p>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-display text-3xl font-semibold text-[#1c1c1a]">{tier.name}</h3>
+                        <h3 className="landing-heading-6 text-neutral-900">{tier.name}</h3>
                         {tierIsPremium && <PremiumBadge />}
                       </div>
-                      <p className="mt-1 text-sm text-[#3f3b37]">{tier.tagline}</p>
-                      <p className="mt-3 text-xs text-[#57534e]">
+                      <p className="mt-1 landing-body-6 text-neutral-600">{tier.tagline}</p>
+                      <p className="mt-3 landing-caption-5 text-neutral-700">
                         {tier.audience} Data: {tier.datasetNote}
                       </p>
                     </div>
                     <div className="flex w-full items-center gap-3 sm:w-auto">
                       <div className="flex-1 sm:w-48">
-                        <p className="mb-1.5 text-xs font-semibold text-[#1c1c1a]">
+                        <p className="mb-1.5 landing-caption-3 text-neutral-900">
                           {done} / {tierItems.length} lessons
                         </p>
                         <div className="h-2 overflow-hidden rounded-full bg-white/60">
-                          <div className="h-full rounded-full bg-[#1c1c1a]" style={{ width: `${percent}%` }} />
+                          <div className="h-full rounded-full bg-neutral-900" style={{ width: `${percent}%` }} />
                         </div>
                       </div>
-                      <ChevronDown className="h-5 w-5 shrink-0 text-[#57534e] transition-transform duration-200 group-open:rotate-180" />
+                      <CaretDown className="h-5 w-5 shrink-0 text-neutral-700 transition-transform duration-200 group-open:rotate-180" />
                     </div>
                   </div>
-                </summary>
+                </Reveal>
 
                 <div className="flex flex-col gap-5">
                   {tierSections.length === 0 && (
@@ -275,21 +272,21 @@ function PythonPath() {
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 [&::-webkit-details-marker]:hidden">
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-xs font-semibold text-caption">{section.number}</p>
-                              <p className="font-display text-lg font-semibold text-heading">{section.title}</p>
+                              <p className="landing-caption-3 text-caption">{section.number}</p>
+                              <p className="landing-heading-6 text-heading">{section.title}</p>
                               {section.open && tierUnlocked && (
-                                <span className="rounded-full bg-badge px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent-dark">
+                                <span className="rounded-full bg-page-accent-soft px-2 py-0.5 landing-caption-3 uppercase tracking-widest text-page-accent">
                                   Start directly
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-sm text-body-text">{section.intro}</p>
+                            <p className="mt-0.5 landing-body-6 text-body-text">{section.intro}</p>
                           </div>
                           <div className="flex shrink-0 items-center gap-3">
-                            <p className="text-xs font-semibold text-body-text">
+                            <p className="landing-caption-3 text-body-text">
                               {sectionDone} / {section.lessons.length}
                             </p>
-                            <ChevronDown className="h-4 w-4 text-body-text transition-transform duration-200 group-open:rotate-180" />
+                            <CaretDown className="h-4 w-4 text-body-text transition-transform duration-200 group-open:rotate-180" />
                           </div>
                         </summary>
                         <div className="flex flex-col gap-3 px-3 pb-3">
@@ -315,6 +312,8 @@ function PythonPath() {
 
                   <ExamRow
                     tier={tier}
+                    tierIndex={tierIndex}
+                    totalTiers={pyTiers.length}
                     completedIds={completedIds}
                     premiumLocked={tierPremiumLocked}
                     tierIsPremium={tierIsPremium}

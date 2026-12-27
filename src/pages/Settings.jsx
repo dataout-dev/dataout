@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
-import { ArrowLeft, Gear, ChevronDown } from '../components/icons'
+import { ArrowLeft, Gear, CaretDown } from '@phosphor-icons/react'
 
 function SpecialTag() {
   return (
@@ -15,37 +15,36 @@ function Settings() {
   const activeTheme = themes.find((t) => t.id === theme) || themes[0]
 
   return (
-    <div className="bg-cream min-h-screen">
-      <section className="relative overflow-hidden border-b border-heading/10">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-10 pb-16">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-caption hover:text-heading transition-colors mb-10">
+    <div className="redesigned-page bg-cream">
+      <section className="relative overflow-hidden bg-hero-pattern">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28">
+          <Link to="/" className="flex w-fit items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-8">
             <ArrowLeft className="h-4 w-4" /> Back to DataOut
           </Link>
 
           <div className="flex items-start justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Preferences</p>
-              <h1 className="font-display font-semibold text-4xl md:text-5xl text-heading leading-[1.1] mb-3">
+              <p className="landing-caption-3 text-white/70 tracking-widest uppercase mb-3">Preferences</p>
+              <h1 className="landing-heading-3 text-white leading-[1.1] mb-3">
                 Make it yours.
               </h1>
-              <p className="text-body-text max-w-md">
+              <p className="landing-body-2 text-white/75 max-w-md leading-relaxed">
                 Settings here apply to this browser, so you can tune the look of DataOut to your taste.
               </p>
             </div>
-            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-heading/10 text-heading shrink-0">
+            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 border border-white/20 text-white shrink-0">
               <Gear className="h-6 w-6" />
             </span>
           </div>
         </div>
       </section>
 
-      <section className="max-w-2xl mx-auto px-8 py-14 flex flex-col gap-6">
+      <section className="max-w-2xl mx-auto px-8 pt-16 pb-14 flex flex-col gap-6">
         <div className="bg-surface rounded-2xl border border-heading/10 p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-2">Appearance</p>
-              <h2 className="text-xl font-semibold text-heading">Theme</h2>
+              <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-2">Appearance</p>
+              <h2 className="landing-title-1 text-heading">Theme</h2>
             </div>
             <div className="flex items-center gap-1.5">
               {activeTheme.swatches.map((color, i) => (
@@ -71,7 +70,7 @@ function Settings() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-caption" />
+            <CaretDown className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-caption" />
           </div>
 
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-body-text">

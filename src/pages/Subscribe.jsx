@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { useSubscription } from '../lib/useSubscription'
-import { ArrowLeft, Sparkles, CircleAlert, CircleCheck, Check, Award } from '../components/icons'
+import Reveal from '../components/Reveal'
+import { ArrowLeft, Sparkle, WarningCircle, CheckCircle, Check, Trophy } from '@phosphor-icons/react'
 
 const CHECKOUT_SRC = 'https://checkout.razorpay.com/v1/checkout.js'
 
@@ -35,8 +36,8 @@ const TIERS = [
 ]
 
 const INCLUDED = [
-  'Every Expert-level tier and lesson across SQL, Python, and Git',
-  'All SQL capstone projects — guided and unguided',
+  'Every premium tier and lesson across SQL, Python, Git, and Statistics',
+  'All SQL capstone projects, plus the premium Exploratory Data Analysis and Predictive Modeling projects',
   'Jump straight to any lesson or tier, free or premium, without finishing earlier ones first',
   'Any new premium content we add later, at no extra cost',
 ]
@@ -173,24 +174,26 @@ function Subscribe() {
   }
 
   return (
-    <div className="bg-cream min-h-screen">
-      <section className="relative overflow-hidden border-b border-heading/10">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-10 pb-16">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-caption hover:text-heading transition-colors mb-10">
+    <div className="redesigned-page bg-cream min-h-screen">
+      <section className="relative overflow-hidden bg-hero-pattern hero-symbol hero-symbol-subscribe">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28">
+          <Link to="/" className="inline-flex items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-10">
             <ArrowLeft className="h-4 w-4" /> Back to DataOut
           </Link>
 
           <div className="flex items-start justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Subscription</p>
-              <h1 className="font-display font-semibold text-4xl md:text-5xl text-heading leading-[1.1] mb-3">
+              <p className="landing-caption-3 text-white/60 tracking-widest uppercase mb-3">Subscription</p>
+              <h1 className="landing-heading-4 text-white leading-[1.1] mb-3">
                 Unlock the full path.
               </h1>
-              <p className="text-body-text max-w-md">Expert-tier lessons and capstone projects, across SQL, Python, and Git.</p>
+              <p className="landing-body-2 text-white/75 max-w-md">
+                Premium lessons and capstone projects across SQL, Python, Git, Statistics, EDA, and Predictive
+                Modeling.
+              </p>
             </div>
-            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-badge text-accent-dark shrink-0">
-              <Sparkles className="h-6 w-6" />
+            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-white shrink-0">
+              <Sparkle className="h-6 w-6" weight="fill" />
             </span>
           </div>
         </div>
@@ -198,9 +201,9 @@ function Subscribe() {
 
       <section className="max-w-4xl mx-auto px-8 py-14 flex flex-col gap-6">
         <div className="grid sm:grid-cols-2 gap-5">
-          <div className="rounded-2xl border border-heading/10 bg-surface p-6">
-            <p className="mb-4 text-xs font-semibold text-accent-dark tracking-widest uppercase">What's included</p>
-            <ul className="flex flex-col gap-3 text-sm text-body-text">
+          <Reveal as="div" index={0} className="rounded-2xl border border-heading/10 bg-surface p-6">
+            <p className="mb-4 landing-caption-3 text-page-accent tracking-widest uppercase">What's included</p>
+            <ul className="flex flex-col gap-3 landing-body-6 text-body-text">
               {INCLUDED.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-correct/10 text-correct shrink-0 mt-0.5">
@@ -210,52 +213,52 @@ function Subscribe() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div className="rounded-2xl border border-dashed border-primary-accent/25 bg-badge/40 p-6">
-            <p className="mb-4 text-xs font-semibold text-accent-dark tracking-widest uppercase">Coming later</p>
-            <ul className="flex flex-col gap-3 text-sm text-body-text">
+          <Reveal as="div" index={1} className="rounded-2xl border border-dashed border-primary-accent/25 bg-badge/40 p-6">
+            <p className="mb-4 landing-caption-3 text-page-accent tracking-widest uppercase">Coming later</p>
+            <ul className="flex flex-col gap-3 landing-body-6 text-body-text">
               {COMING_LATER.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface text-accent-dark shrink-0 mt-0.5">
-                    <Sparkles className="h-3 w-3" />
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface text-page-accent shrink-0 mt-0.5">
+                    <Sparkle className="h-3 w-3" weight="fill" />
                   </span>
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs text-caption">Included in your subscription automatically once they ship — no separate purchase.</p>
-          </div>
+            <p className="mt-4 landing-caption-5 text-caption">Included in your subscription automatically once they ship — no separate purchase.</p>
+          </Reveal>
         </div>
 
         {error && (
           <div className="flex items-start gap-3 rounded-2xl border border-wrong/20 bg-wrong/5 p-5">
-            <CircleAlert className="h-5 w-5 text-wrong shrink-0" />
-            <p className="text-sm text-body-text">{error}</p>
+            <WarningCircle className="h-5 w-5 text-wrong shrink-0" />
+            <p className="landing-body-6 text-body-text">{error}</p>
           </div>
         )}
 
         {razorpayBlocked && (
           <div className="flex items-start gap-3 rounded-2xl border border-wrong/20 bg-wrong/5 p-5">
-            <CircleAlert className="h-5 w-5 text-wrong shrink-0" />
-            <p className="text-sm text-body-text">
+            <WarningCircle className="h-5 w-5 text-wrong shrink-0" />
+            <p className="landing-body-6 text-body-text">
               An ad blocker or privacy extension (including Brave's Shields, which is on by default) is blocking the
               checkout script. Please disable it for this site and reload the page to subscribe.
             </p>
           </div>
         )}
 
-        {!loaded && <p className="text-sm text-caption">Loading…</p>}
+        {!loaded && <p className="landing-body-6 text-caption">Loading…</p>}
 
         {loaded && isActive && subscription.cancel_requested && (
           <div className="bg-badge/40 rounded-2xl border border-primary-accent/25 p-6 max-w-xl">
             <div className="flex items-center gap-3 mb-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-accent-dark shrink-0">
-                <CircleCheck className="h-5 w-5" />
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface text-page-accent shrink-0">
+                <CheckCircle className="h-5 w-5" />
               </span>
-              <p className="font-semibold text-heading">Your subscription is ending.</p>
+              <p className="landing-title-3 text-heading">Your subscription is ending.</p>
             </div>
-            <p className="text-sm text-body-text">
+            <p className="landing-body-6 text-body-text">
               {subscription.current_end
                 ? `You'll keep full access until ${formatDate(subscription.current_end)}.`
                 : "You'll keep access until the end of your current billing period."}
@@ -267,23 +270,23 @@ function Subscribe() {
           <div className="bg-correct/5 rounded-2xl border border-correct/20 p-6 max-w-xl">
             <div className="flex items-center gap-3 mb-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-correct/10 text-correct shrink-0">
-                <CircleCheck className="h-5 w-5" />
+                <CheckCircle className="h-5 w-5" />
               </span>
-              <p className="font-semibold text-heading">You're subscribed.</p>
+              <p className="landing-title-3 text-heading">You're subscribed.</p>
             </div>
             {subscription.current_end && (
-              <p className="text-sm text-body-text mb-6">Renews on {formatDate(subscription.current_end)}.</p>
+              <p className="landing-body-6 text-body-text mb-6">Renews on {formatDate(subscription.current_end)}.</p>
             )}
             <button
               type="button"
               onClick={cancelNow}
               disabled={busyTier === 'cancel'}
-              className="rounded-lg border border-heading/15 px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:bg-heading/5 disabled:opacity-50"
+              className="rounded-lg border border-heading/15 px-4 py-2.5 landing-button-sm text-heading transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-heading/5 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
             >
               {busyTier === 'cancel' ? 'Cancelling…' : 'Cancel subscription'}
             </button>
             {subscription.current_end && (
-              <p className="mt-3 text-xs text-caption">You'll keep access until {formatDate(subscription.current_end)}.</p>
+              <p className="mt-3 landing-caption-5 text-caption">You'll keep access until {formatDate(subscription.current_end)}.</p>
             )}
           </div>
         )}
@@ -291,41 +294,43 @@ function Subscribe() {
         {loaded && !isActive && (
           <>
             {subscription.status === 'cancelled' && (
-              <p className="text-sm text-caption">Your previous subscription was cancelled.</p>
+              <p className="landing-body-6 text-caption">Your previous subscription was cancelled.</p>
             )}
             <div className="grid sm:grid-cols-3 gap-4">
-              {TIERS.map((t) => (
-                <div
+              {TIERS.map((t, i) => (
+                <Reveal
                   key={t.key}
+                  as="div"
+                  index={i}
                   className={`relative bg-surface rounded-2xl border p-6 flex flex-col ${
                     t.highlight ? 'border-primary-accent ring-2 ring-primary-accent/15' : 'border-heading/10'
                   }`}
                 >
                   {t.highlight && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-primary-accent text-cream text-[10px] font-semibold tracking-widest uppercase px-3 py-1 rounded-full">
-                      <Award className="h-3 w-3" /> Best value
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-primary-accent text-cream landing-caption-3 tracking-widest uppercase px-3 py-1 rounded-full">
+                      <Trophy className="h-3 w-3" weight="fill" /> Best value
                     </span>
                   )}
-                  <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">{t.label}</p>
-                  <p className="font-display text-3xl font-semibold text-heading mb-1">{t.price}</p>
-                  <p className="text-sm text-body-text mb-1">{t.note}</p>
-                  <p className="text-xs text-caption mb-6 flex-1">{t.perMonth ?? ' '}</p>
+                  <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-3">{t.label}</p>
+                  <p className="landing-heading-6 text-heading mb-1">{t.price}</p>
+                  <p className="landing-body-6 text-body-text mb-1">{t.note}</p>
+                  <p className="landing-caption-5 text-caption mb-6 flex-1">{t.perMonth ?? ' '}</p>
                   <button
                     type="button"
                     onClick={() => subscribeNow(t.key)}
                     disabled={Boolean(busyTier) || activating || !razorpayReady}
-                    className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 ${
+                    className={`rounded-lg px-4 py-2.5 landing-button-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                       t.highlight
-                        ? 'bg-primary-accent text-cream hover:bg-accent-dark'
-                        : 'bg-heading text-cream hover:bg-heading/90'
+                        ? 'bg-primary-accent text-cream hover:bg-accent-dark focus-visible:outline-primary-accent'
+                        : 'bg-heading text-cream hover:bg-heading/90 focus-visible:outline-heading'
                     }`}
                   >
                     {activating ? 'Activating…' : busyTier === t.key ? 'Opening checkout…' : 'Subscribe'}
                   </button>
-                </div>
+                </Reveal>
               ))}
             </div>
-            <p className="text-xs text-caption">Cancel anytime. You'll keep access until the end of the billing period you've paid for.</p>
+            <p className="landing-caption-5 text-caption">Cancel anytime. You'll keep access until the end of the billing period you've paid for.</p>
           </>
         )}
       </section>

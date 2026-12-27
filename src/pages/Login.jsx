@@ -3,7 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { useAuth } from '../context/AuthContext'
 import { safePath, rememberRedirect, forgetRedirect, takeRedirect } from '../lib/postLoginRedirect'
-import { ArrowLeft, Eye, EyeOff, Mail, GitHubMark, GoogleMark } from '../components/icons'
+import { ArrowLeft, Eye, EyeSlash, Envelope, GithubLogo, GoogleLogo } from '@phosphor-icons/react'
 
 function Login() {
   const [email, setEmail] = useState('')
@@ -46,16 +46,15 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2 bg-cream">
-      <div className="hidden lg:flex flex-col justify-end relative overflow-hidden bg-[#f1e4cd] px-16 py-16">
-        <div className="absolute inset-0 bg-grid-plain pointer-events-none" />
+    <div className="redesigned-page min-h-screen grid lg:grid-cols-2 bg-cream">
+      <div className="hidden lg:flex flex-col justify-end relative overflow-hidden bg-hero-pattern px-16 py-16">
         <div className="relative">
-          <p className="text-xs font-semibold text-[#a8360a] tracking-widest uppercase mb-4">The practical data path</p>
-          <h2 className="font-display font-semibold text-5xl text-[#1c1c1a] leading-tight mb-6">
+          <p className="landing-caption-3 text-white/70 tracking-widest uppercase mb-4">The practical data path</p>
+          <h2 className="landing-heading-3 text-white leading-tight mb-6">
             Learn the query.<br />Understand the system.
           </h2>
-          <p className="text-[#57534e] max-w-sm">
-            SQL is live now. Python and data engineering paths are coming soon.
+          <p className="landing-body-2 text-white/75 max-w-sm leading-relaxed">
+            SQL, Python, Git, Statistics, EDA, Predictive Modeling, and Working with LLMs — 7 practical paths, all live now.
           </p>
         </div>
       </div>
@@ -73,11 +72,11 @@ function Login() {
             <span className="font-display font-semibold text-heading text-lg">DataOut</span>
           </div>
 
-          <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Welcome back</p>
-          <h1 className="font-display font-semibold text-4xl text-heading leading-tight mb-3">
+          <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-3">Welcome back</p>
+          <h1 className="landing-heading-4 text-heading leading-tight mb-3">
             Pick up where<br />you left off.
           </h1>
-          <p className="text-sm text-body-text mb-8">Your next query, project, and better data system are waiting.</p>
+          <p className="landing-body-6 text-body-text mb-8">Your next query, project, and better data system are waiting.</p>
 
           <div className="grid grid-cols-2 gap-3 mb-6">
             <button
@@ -85,14 +84,14 @@ function Login() {
               onClick={signInWithGitHub}
               className="flex items-center justify-center gap-2 border border-heading/10 bg-surface rounded-xl py-3 text-sm font-medium text-heading hover:bg-heading/[0.02] transition-colors"
             >
-              <GitHubMark className="h-4 w-4" /> GitHub
+              <GithubLogo className="h-4 w-4" /> GitHub
             </button>
             <button
               type="button"
               onClick={signInWithGoogle}
               className="flex items-center justify-center gap-2 border border-heading/10 bg-surface rounded-xl py-3 text-sm font-medium text-heading hover:bg-heading/[0.02] transition-colors"
             >
-              <GoogleMark className="h-4 w-4" /> Google
+              <GoogleLogo className="h-4 w-4" /> Google
             </button>
           </div>
 
@@ -131,7 +130,7 @@ function Login() {
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-caption hover:text-heading transition-colors"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeSlash className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
@@ -143,7 +142,7 @@ function Login() {
               className="flex items-center justify-center gap-2 bg-heading text-cream text-sm font-semibold py-3.5 rounded-xl hover:bg-heading/90 transition-colors"
             >
               Log in
-              <Mail className="h-4 w-4" />
+              <Envelope className="h-4 w-4" />
             </button>
           </form>
 

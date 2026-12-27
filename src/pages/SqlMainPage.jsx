@@ -6,15 +6,17 @@ import { isStepUnlocked } from '../lib/lessonAccess'
 import { useSubscription } from '../lib/useSubscription'
 import { isPremiumKey, isPremiumKeyLocked, sqlTierKey, sqlProjectKey } from '../lib/premiumAccess'
 import { sqlPlayground } from '../data/playgrounds'
+import { heroStyle, tierTint } from '../data/pathColors'
 import PremiumBadge from '../components/PremiumBadge'
-import { ArrowLeft, ArrowRight, Database, Check, Folder, Lock, Terminal } from '../components/icons'
+import Reveal from '../components/Reveal'
+import { ArrowLeft, ArrowRight, Database, Check, Folder, Lock, Terminal } from '@phosphor-icons/react'
 
 const pad = (n) => String(n).padStart(2, '0')
 
 function StatusTag({ completed, unlocked }) {
-  if (completed) return <span className="text-[10px] font-semibold tracking-widest text-correct uppercase">Completed</span>
-  if (unlocked) return <span className="text-[10px] font-semibold tracking-widest text-accent-dark uppercase">Available</span>
-  return <span className="text-[10px] font-semibold tracking-widest text-body-text bg-cream rounded-full px-2 py-0.5 uppercase">Locked</span>
+  if (completed) return <span className="landing-caption-3 tracking-widest text-correct uppercase">Completed</span>
+  if (unlocked) return <span className="landing-caption-3 tracking-widest text-page-accent uppercase">Available</span>
+  return <span className="landing-caption-3 tracking-widest text-body-text bg-cream rounded-full px-2 py-0.5 uppercase">Locked</span>
 }
 
 function SqlMainPage() {
@@ -23,53 +25,48 @@ function SqlMainPage() {
   const doneCount = lessons.filter((l) => completedIds.has(l.id)).length
 
   return (
-    <div className="bg-cream">
-      <div className="border-b border-heading/10">
-        <div className="max-w-4xl mx-auto px-8 py-4">
-          <Link to="/learn" className="inline-flex items-center gap-2 text-sm text-body-text hover:text-heading transition-colors">
-            <ArrowLeft className="h-4 w-4" /> All learning paths
-          </Link>
-        </div>
-      </div>
-
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-16 pb-16 grid gap-10 lg:grid-cols-[1fr_300px] lg:items-center">
+    <div className="redesigned-page bg-cream" style={heroStyle('sql')}>
+      <section className="relative overflow-hidden bg-hero-pattern">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28 grid gap-10 lg:grid-cols-[1fr_300px] lg:items-center">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-heading bg-surface border border-heading/10 px-3 py-1.5 rounded-full mb-8 shadow-sm">
-              <Database className="h-3.5 w-3.5 text-primary-accent" />
+            <Link to="/learn" className="flex w-fit items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-8">
+              <ArrowLeft className="h-4 w-4" /> All learning paths
+            </Link>
+
+            <span className="inline-flex items-center gap-2 landing-button-xsm text-white bg-white/10 border border-white/20 px-3 py-1.5 rounded-full mb-8">
+              <Database className="h-3.5 w-3.5" />
               SQL foundations
             </span>
 
-            <h1 className="font-display font-semibold text-5xl md:text-6xl leading-[1.05] mb-6">
-              <span className="text-heading/60">Learn SQL</span>
+            <h1 className="landing-heading-1 leading-[1.05] mb-6 max-w-[680px]">
+              <span className="text-white">Learn SQL</span>
               <br />
-              <span className="text-primary-accent">by querying.</span>
+              <span className="text-white">by querying.</span>
             </h1>
 
-            <p className="text-body-text max-w-lg leading-relaxed mb-6">
+            <p className="landing-body-2 text-white/75 max-w-lg leading-relaxed mb-6">
               A practical path from your first SELECT to answering the questions teams ask. Every lesson ends on real
               data.
             </p>
 
-            <p className="text-sm text-body-text">
-              <span className="font-semibold text-heading">{doneCount}</span> of {lessons.length} lessons complete
+            <p className="landing-body-6 text-white/75">
+              <span className="font-semibold text-white">{doneCount}</span> of {lessons.length} lessons complete
             </p>
           </div>
 
           <Link
             to={sqlPlayground.path}
-            className="group rounded-2xl border border-heading/10 bg-surface p-6 shadow-sm transition-colors hover:border-heading/25"
+            className="group rounded-2xl bg-white p-6 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-heading/10 text-heading">
+            <span className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-hero/10 text-hero">
               <Terminal className="h-5 w-5" />
             </span>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-accent-dark">SQL playground</p>
-            <p className="mb-2 font-display text-xl font-semibold text-heading">Try it on real data.</p>
-            <p className="mb-5 text-sm leading-relaxed text-body-text">
+            <p className="mb-1 landing-caption-3 uppercase tracking-widest text-hero">SQL playground</p>
+            <p className="mb-2 landing-title-1 text-neutral-900">Try it on real data.</p>
+            <p className="mb-5 landing-body-6 leading-relaxed text-neutral-700">
               Open a notebook, query real datasets, or upload your own CSV file.
             </p>
-            <span className="flex items-center gap-1 text-sm font-semibold text-heading">
+            <span className="flex items-center gap-1 landing-body-6 font-semibold text-neutral-900">
               Open playground
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -77,10 +74,10 @@ function SqlMainPage() {
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-8 pb-24">
-        <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Your curriculum</p>
-        <h2 className="font-display font-semibold text-3xl md:text-4xl text-heading mb-2">Four tiers, one step at a time.</h2>
-        <p className="text-body-text mb-10">
+      <section className="max-w-4xl mx-auto px-8 pt-16 pb-24">
+        <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-3">Your curriculum</p>
+        <h2 className="landing-heading-5 text-heading mb-2">Four tiers, one step at a time.</h2>
+        <p className="landing-body-2 text-body-text mb-10">
           Finish a tier's lessons to unlock its exam. Pass the exam to open the next tier.
         </p>
 
@@ -102,31 +99,31 @@ function SqlMainPage() {
 
             return (
               <div key={tier.id} id={tier.id}>
-                <div className="mb-5 rounded-2xl p-6" style={{ backgroundColor: tier.color }}>
+                <Reveal as="div" index={tierIndex} className="mb-5 rounded-2xl p-6" style={{ backgroundColor: tierTint(tierIndex, tiers.length) }}>
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#57534e]">
+                      <p className="mb-1 landing-caption-3 uppercase tracking-widest text-neutral-700">
                         Tier {tier.number}
                       </p>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-display text-3xl font-semibold text-[#1c1c1a]">{tier.name}</h3>
+                        <h3 className="landing-heading-6 text-neutral-900">{tier.name}</h3>
                         {isPremiumKey(sqlTierKey(tier.id)) && <PremiumBadge />}
                       </div>
-                      <p className="mt-1 text-sm text-[#3f3b37]">{tier.tagline}</p>
-                      <p className="mt-3 text-xs text-[#57534e]">
+                      <p className="mt-1 landing-body-6 text-neutral-600">{tier.tagline}</p>
+                      <p className="mt-3 landing-caption-5 text-neutral-700">
                         {tier.audience} Data: {tier.datasetNote}
                       </p>
                     </div>
                     <div className="w-full sm:w-48">
-                      <p className="mb-1.5 text-xs font-semibold text-[#1c1c1a]">
+                      <p className="mb-1.5 landing-caption-3 text-neutral-900">
                         {done} / {tierItems.length} lessons
                       </p>
                       <div className="h-2 overflow-hidden rounded-full bg-white/60">
-                        <div className="h-full rounded-full bg-[#1c1c1a]" style={{ width: `${percent}%` }} />
+                        <div className="h-full rounded-full bg-neutral-900" style={{ width: `${percent}%` }} />
                       </div>
                     </div>
                   </div>
-                </div>
+                </Reveal>
 
                 <div className="flex flex-col gap-4">
                   {tierItems.map((lesson) => {
@@ -144,19 +141,19 @@ function SqlMainPage() {
                               <Check className="h-3.5 w-3.5" />
                             </span>
                           ) : (
-                            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-heading/15 text-body-text text-[10px] font-medium mt-1 shrink-0">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-heading/15 text-body-text landing-caption-3 font-medium mt-1 shrink-0">
                               {pad(lesson.number)}
                             </span>
                           )}
                           <div>
                             <div className="flex items-center gap-2 flex-wrap mb-1">
-                              <p className="font-semibold text-heading">
+                              <p className="landing-title-3 text-heading">
                                 {lesson.title} {lesson.titleAccent}
                               </p>
                               {tierIsPremium && <PremiumBadge />}
                               <StatusTag completed={completed} unlocked={unlocked} />
                             </div>
-                            <p className="text-sm text-body-text">
+                            <p className="landing-body-6 text-body-text">
                               {unlocked
                                 ? lesson.blurb
                                 : premiumLocked
@@ -168,7 +165,7 @@ function SqlMainPage() {
                           </div>
                         </div>
                         {unlocked ? (
-                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-heading text-cream shrink-0 group-hover:bg-heading/90 transition-colors">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-page-accent text-cream shrink-0 group-hover:opacity-90 transition-opacity">
                             <ArrowRight className="h-4 w-4" />
                           </span>
                         ) : (
@@ -181,7 +178,7 @@ function SqlMainPage() {
                       <Link
                         key={lesson.id}
                         to={`/learn/sql/${lesson.id}`}
-                        className="group flex items-center justify-between gap-4 bg-surface rounded-2xl border border-heading/10 p-6 hover:border-heading/20 transition-colors"
+                        className="group flex items-center justify-between gap-4 bg-surface rounded-2xl border border-heading/10 p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
                       >
                         {body}
                       </Link>
@@ -189,7 +186,7 @@ function SqlMainPage() {
                       <Link
                         key={lesson.id}
                         to="/subscribe"
-                        className="group flex items-center justify-between gap-4 bg-surface rounded-2xl border border-heading/10 p-6 hover:border-heading/20 transition-colors"
+                        className="group flex items-center justify-between gap-4 bg-surface rounded-2xl border border-heading/10 p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
                       >
                         {body}
                       </Link>
@@ -209,18 +206,18 @@ function SqlMainPage() {
                       <>
                         <div className="flex items-start gap-4">
                           <span
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-[#1c1c1a]"
-                            style={{ backgroundColor: tier.color }}
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl landing-body-6 font-semibold text-neutral-900"
+                            style={{ backgroundColor: tierTint(tierIndex, tiers.length) }}
                           >
                             {examPassed ? <Check className="h-4 w-4" /> : '★'}
                           </span>
                           <div>
                             <div className="flex items-center gap-2 flex-wrap mb-1">
-                              <p className="font-semibold text-heading">{tier.name} tier exam</p>
+                              <p className="landing-title-3 text-heading">{tier.name} tier exam</p>
                               {tierIsPremium && <PremiumBadge />}
                               <StatusTag completed={examPassed} unlocked={examUnlocked} />
                             </div>
-                            <p className="text-sm text-body-text">
+                            <p className="landing-body-6 text-body-text">
                               {examUnlocked
                                 ? `${questions.length} questions on real data · ${points} points · pass at ${tier.examPassPercent}%`
                                 : examPremiumLocked
@@ -230,7 +227,7 @@ function SqlMainPage() {
                           </div>
                         </div>
                         {examUnlocked ? (
-                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-heading text-cream shrink-0 group-hover:bg-heading/90 transition-colors">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-page-accent text-cream shrink-0 group-hover:opacity-90 transition-opacity">
                             <ArrowRight className="h-4 w-4" />
                           </span>
                         ) : (
@@ -242,14 +239,14 @@ function SqlMainPage() {
                     return examUnlocked ? (
                       <Link
                         to={`/learn/sql/exam/${tier.id}`}
-                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 hover:border-heading/30 transition-colors"
+                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/30 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
                       >
                         {body}
                       </Link>
                     ) : examPremiumLocked ? (
                       <Link
                         to="/subscribe"
-                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 hover:border-heading/30 transition-colors"
+                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-heading/15 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/30 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
                       >
                         {body}
                       </Link>
@@ -274,21 +271,21 @@ function SqlMainPage() {
                       <>
                         <div className="flex items-start gap-4">
                           <span
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-semibold text-[#1c1c1a]"
-                            style={{ backgroundColor: tier.color }}
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl landing-body-6 font-semibold text-neutral-900"
+                            style={{ backgroundColor: tierTint(tierIndex, tiers.length) }}
                           >
                             {completed ? <Check className="h-4 w-4" /> : <Folder className="h-4 w-4" />}
                           </span>
                           <div>
                             <div className="flex items-center gap-2 flex-wrap mb-1">
-                              <p className="font-semibold text-heading">{project.title}</p>
-                              <span className="text-[10px] font-semibold tracking-widest text-accent-dark uppercase">
+                              <p className="landing-title-3 text-heading">{project.title}</p>
+                              <span className="landing-caption-3 tracking-widest text-page-accent uppercase">
                                 {project.kind === 'guided' ? 'Guided project' : 'Unguided project'}
                               </span>
                               {isPremiumKey(sqlProjectKey(project.id)) && <PremiumBadge />}
                               <StatusTag completed={completed} unlocked={unlocked} />
                             </div>
-                            <p className="text-sm text-body-text">
+                            <p className="landing-body-6 text-body-text">
                               {unlocked
                                 ? project.blurb
                                 : premiumLocked
@@ -298,7 +295,7 @@ function SqlMainPage() {
                           </div>
                         </div>
                         {unlocked ? (
-                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-heading text-cream shrink-0 group-hover:bg-heading/90 transition-colors">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-page-accent text-cream shrink-0 group-hover:opacity-90 transition-opacity">
                             <ArrowRight className="h-4 w-4" />
                           </span>
                         ) : (
@@ -311,7 +308,7 @@ function SqlMainPage() {
                       <Link
                         key={project.id}
                         to={`/learn/sql/project/${project.id}`}
-                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dotted border-heading/15 bg-surface p-6 hover:border-heading/30 transition-colors"
+                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dotted border-heading/15 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/30 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
                       >
                         {body}
                       </Link>
@@ -319,7 +316,7 @@ function SqlMainPage() {
                       <Link
                         key={project.id}
                         to="/subscribe"
-                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dotted border-heading/15 bg-surface p-6 hover:border-heading/30 transition-colors"
+                        className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-dotted border-heading/15 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/30 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
                       >
                         {body}
                       </Link>

@@ -1,82 +1,85 @@
 import { Link } from 'react-router-dom'
 import { playgrounds } from '../data/playgrounds'
-import { trackColors } from '../data/trackColors'
-import { ArrowRight, CodeIcon, Database, Lock, Sparkles } from '../components/icons'
+import { pathColors } from '../data/pathColors'
+import Reveal from '../components/Reveal'
+import { Code, Database, Sparkle } from '@phosphor-icons/react'
 
 const playgroundIcons = {
   sql: Database,
-  python: CodeIcon,
+  python: Code,
 }
 
 function PlaygroundHome() {
   return (
-    <div className="bg-cream">
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative mx-auto max-w-5xl px-8 pb-16 pt-20">
-          <span className="mb-7 inline-flex items-center gap-2 rounded-full border border-heading/10 bg-surface px-3 py-1.5 text-xs font-medium text-heading shadow-sm">
-            <Sparkles className="h-3.5 w-3.5 text-primary-accent" />
+    <div className="redesigned-page bg-cream">
+      <section className="relative overflow-hidden bg-hero-pattern hero-symbol hero-symbol-playground">
+        <div className="relative mx-auto max-w-5xl px-8 pb-16 pt-28 sm:pt-32">
+          <span className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 landing-button-xsm text-white">
+            <Sparkle className="h-3.5 w-3.5" weight="fill" />
             Playgrounds
           </span>
-          <h1 className="mb-6 font-display text-5xl font-semibold leading-[1.05] text-heading md:text-6xl">
-            Practice with<br />
-            <span className="text-primary-accent">real data.</span>
+          <h1 className="mb-6 landing-heading-1 leading-[1.05] text-white max-w-[680px]">
+            Practice with
+            <br />
+            real data.
           </h1>
-          <p className="max-w-lg leading-relaxed text-body-text">
+          <p className="max-w-lg leading-relaxed landing-body-2 text-white/75">
             Open a notebook, load a dataset or bring your own file, and try things out. Nothing to install, and
             everything runs in your browser.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-8 pb-24">
+      <section className="mx-auto max-w-5xl px-8 py-16">
         <div className="mb-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent-dark">Playgrounds</p>
-          <h2 className="font-display text-3xl font-semibold text-heading">Pick a place to experiment.</h2>
+          <p className="mb-3 landing-caption-3 uppercase tracking-widest text-page-accent">Playgrounds</p>
+          <h2 className="landing-heading-5 text-heading">Pick a place to experiment.</h2>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {playgrounds.map((playground) => {
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {playgrounds.map((playground, i) => {
             const Icon = playgroundIcons[playground.id]
+            const colors = pathColors[playground.id]
             const inner = (
               <>
-                <div className="mb-10 flex items-start justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/70 text-[#1c1c1a]">
+                <div className="flex items-center justify-between mb-5">
+                  <span
+                    className="flex h-11 w-11 items-center justify-center rounded-xl"
+                    style={{ backgroundColor: `color-mix(in srgb, ${colors.hero} 14%, white)`, color: colors.accent }}
+                  >
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="rounded-full bg-white/70 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#57534e]">
+                  <span className="landing-caption-5 tracking-wide text-caption">
                     {playground.available ? 'AVAILABLE' : 'SOON'}
                   </span>
                 </div>
-                <p className="mb-1.5 text-lg font-semibold text-[#1c1c1a]">{playground.name} playground</p>
-                <p className="mb-5 text-sm leading-relaxed text-[#57534e]">{playground.description}</p>
-                {playground.available ? (
-                  <span className="mt-auto flex items-center gap-1 text-sm font-semibold text-[#1c1c1a]">
-                    Open notebook <ArrowRight className="h-4 w-4" />
-                  </span>
-                ) : (
-                  <span className="mt-auto flex items-center gap-1.5 text-sm text-[#57534e]">
-                    <Lock className="h-3.5 w-3.5" /> In the works
-                  </span>
-                )}
+                <p className="landing-title-2 text-heading mb-2">{playground.name}</p>
+                <p className="landing-body-6 text-body-text leading-relaxed mb-5">{playground.description}</p>
+                <p className="mt-auto landing-caption-5 text-caption">
+                  {playground.available ? 'Open notebook' : 'In the works'}
+                </p>
               </>
             )
 
             return playground.available ? (
-              <Link
+              <Reveal
                 key={playground.id}
+                as={Link}
+                index={i}
                 to={playground.path}
-                className={`flex min-h-[240px] flex-col rounded-2xl p-6 transition hover:brightness-[0.98] ${trackColors[playground.id]}`}
+                className="group flex flex-col h-full rounded-2xl border border-heading/10 bg-surface p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading"
               >
                 {inner}
-              </Link>
+              </Reveal>
             ) : (
-              <div
+              <Reveal
                 key={playground.id}
-                className={`flex min-h-[240px] cursor-not-allowed flex-col rounded-2xl p-6 ${trackColors[playground.id]}`}
+                as="div"
+                index={i}
+                className="flex flex-col h-full rounded-2xl border border-heading/10 bg-surface p-6 opacity-50 cursor-not-allowed"
               >
                 {inner}
-              </div>
+              </Reveal>
             )
           })}
         </div>

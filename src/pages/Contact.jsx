@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabaseClient'
-import { ArrowLeft, Mail, CircleCheck, CircleAlert } from '../components/icons'
+import { ArrowLeft, Envelope, CheckCircle, WarningCircle } from '@phosphor-icons/react'
 
 const CATEGORIES = ['General feedback', 'Bug report', 'Billing question', 'Feature request', 'Other']
 
@@ -48,45 +48,44 @@ function Contact() {
   }
 
   return (
-    <div className="bg-cream min-h-screen">
-      <section className="relative overflow-hidden border-b border-heading/10">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-10 pb-16">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-caption hover:text-heading transition-colors mb-10">
+    <div className="redesigned-page bg-cream">
+      <section className="relative overflow-hidden bg-hero-pattern">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28">
+          <Link to="/" className="flex w-fit items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-8">
             <ArrowLeft className="h-4 w-4" /> Back to DataOut
           </Link>
 
           <div className="flex items-start justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Contact</p>
-              <h1 className="font-display font-semibold text-4xl md:text-5xl text-heading leading-[1.1] mb-3">
+              <p className="landing-caption-3 text-white/70 tracking-widest uppercase mb-3">Contact</p>
+              <h1 className="landing-heading-3 text-white leading-[1.1] mb-3">
                 Tell us what's on your mind.
               </h1>
-              <p className="text-body-text max-w-md">
+              <p className="landing-body-2 text-white/75 max-w-md leading-relaxed">
                 Bug reports, billing questions, feature requests, or just feedback — whatever it is, it reaches us directly.
               </p>
             </div>
-            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-badge text-accent-dark shrink-0">
-              <Mail className="h-6 w-6" />
+            <span className="hidden sm:flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 border border-white/20 text-white shrink-0">
+              <Envelope className="h-6 w-6" />
             </span>
           </div>
         </div>
       </section>
 
-      <section className="max-w-2xl mx-auto px-8 py-14">
+      <section className="max-w-2xl mx-auto px-8 pt-16 pb-14">
         {status === 'sent' ? (
           <div className="rounded-2xl border border-correct/20 bg-correct/5 p-8 flex flex-col items-center text-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-correct/10 text-correct">
-              <CircleCheck className="h-6 w-6" />
+              <CheckCircle className="h-6 w-6" />
             </span>
-            <p className="text-lg font-semibold text-heading">Message sent.</p>
-            <p className="text-sm text-body-text max-w-sm">
+            <p className="landing-title-1 text-heading">Message sent.</p>
+            <p className="landing-body-6 text-body-text max-w-sm">
               Thanks for reaching out — we read every message and will get back to you at the email you provided.
             </p>
             <button
               type="button"
               onClick={() => setStatus('idle')}
-              className="mt-2 text-sm font-medium text-heading underline underline-offset-2 hover:no-underline"
+              className="mt-2 landing-body-6 font-medium text-heading underline underline-offset-2 hover:no-underline"
             >
               Send another message
             </button>
@@ -148,7 +147,7 @@ function Contact() {
 
             {status === 'error' && (
               <div className="flex items-start gap-2.5 rounded-lg border border-wrong/20 bg-wrong/5 px-3.5 py-3">
-                <CircleAlert className="h-4 w-4 text-wrong shrink-0 mt-0.5" />
+                <WarningCircle className="h-4 w-4 text-wrong shrink-0 mt-0.5" />
                 <p className="text-sm text-body-text">{error}</p>
               </div>
             )}

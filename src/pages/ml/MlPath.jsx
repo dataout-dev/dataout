@@ -4,15 +4,17 @@ import { allLessonsDone, isLessonUnlocked } from '../../lib/mlAccess'
 import { useCompletedLessons } from '../../lib/useCompletedLessons'
 import { useSubscription } from '../../lib/useSubscription'
 import { isPremiumKeyLocked, isPremiumKey, mlProjectKey } from '../../lib/premiumAccess'
+import { heroStyle } from '../../data/pathColors'
 import PremiumBadge from '../../components/PremiumBadge'
-import { Award, ArrowLeft, ArrowRight, Check, Lock } from '../../components/icons'
+import Reveal from '../../components/Reveal'
+import { Target, ArrowLeft, ArrowRight, Check, Lock } from '@phosphor-icons/react'
 
 const pad = (n) => String(n).padStart(2, '0')
 
 function StatusTag({ completed, unlocked }) {
-  if (completed) return <span className="text-[10px] font-semibold tracking-widest text-correct uppercase">Completed</span>
-  if (unlocked) return <span className="text-[10px] font-semibold tracking-widest text-accent-dark uppercase">Available</span>
-  return <span className="text-[10px] font-semibold tracking-widest text-body-text bg-cream rounded-full px-2 py-0.5 uppercase">Locked</span>
+  if (completed) return <span className="landing-caption-3 tracking-widest text-correct uppercase">Completed</span>
+  if (unlocked) return <span className="landing-caption-3 tracking-widest text-page-accent uppercase">Available</span>
+  return <span className="landing-caption-3 tracking-widest text-body-text bg-cream rounded-full px-2 py-0.5 uppercase">Locked</span>
 }
 
 function LessonRow({ lesson, completed, unlocked }) {
@@ -24,20 +26,20 @@ function LessonRow({ lesson, completed, unlocked }) {
             <Check className="h-3.5 w-3.5" />
           </span>
         ) : (
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-heading/15 text-body-text text-[10px] font-medium mt-0.5 shrink-0">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-heading/15 text-body-text landing-caption-3 font-medium mt-0.5 shrink-0">
             {pad(lesson.number)}
           </span>
         )}
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-0.5">
-            <p className="font-semibold text-heading">{lesson.title}</p>
+            <p className="landing-title-3 text-heading">{lesson.title}</p>
             <StatusTag completed={completed} unlocked={unlocked} />
           </div>
-          <p className="text-sm text-body-text">{unlocked ? lesson.blurb : 'Complete the earlier lessons to unlock this one.'}</p>
+          <p className="landing-body-6 text-body-text">{unlocked ? lesson.blurb : 'Complete the earlier lessons to unlock this one.'}</p>
         </div>
       </div>
       {unlocked ? (
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-heading text-cream shrink-0 group-hover:bg-heading/90 transition-colors">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-page-accent text-cream shrink-0 group-hover:opacity-90 transition-opacity">
           <ArrowRight className="h-4 w-4" />
         </span>
       ) : (
@@ -47,7 +49,7 @@ function LessonRow({ lesson, completed, unlocked }) {
   )
 
   return unlocked ? (
-    <Link to={`/learn/ml/${lesson.id}`} className="group flex items-center justify-between gap-4 bg-surface rounded-xl border border-heading/10 px-5 py-4 hover:border-heading/20 transition-colors">
+    <Link to={`/learn/ml/${lesson.id}`} className="group flex items-center justify-between gap-4 bg-surface rounded-xl border border-heading/10 px-5 py-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading">
       {body}
     </Link>
   ) : (
@@ -61,16 +63,16 @@ function ProjectCard({ project, completed, unlocked, premiumLocked, isPremium })
   const body = (
     <>
       <div className="flex items-center gap-2 flex-wrap mb-1.5">
-        <p className="font-semibold text-heading">{project.title}</p>
+        <p className="landing-title-3 text-heading">{project.title}</p>
         {isPremium && <PremiumBadge />}
         <StatusTag completed={completed} unlocked={unlocked} />
       </div>
-      <p className="text-sm text-body-text mb-3">{unlocked ? project.tagline : premiumLocked ? 'Subscribers only.' : 'Finish all 5 lessons to unlock the projects.'}</p>
-      <p className="text-xs text-caption">{project.blurb}</p>
+      <p className="landing-body-6 text-body-text mb-3">{unlocked ? project.tagline : premiumLocked ? 'Subscribers only.' : 'Finish all 5 lessons to unlock the projects.'}</p>
+      <p className="landing-caption-5 text-caption">{project.blurb}</p>
     </>
   )
 
-  const className = 'block bg-surface rounded-2xl border border-heading/10 p-5 transition-colors hover:border-heading/20'
+  const className = 'group block bg-surface rounded-2xl border border-heading/10 p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-heading/20 hover:scale-[1.01] active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heading'
 
   if (unlocked) return <Link to={`/learn/ml/project/${project.id}`} className={className}>{body}</Link>
   if (premiumLocked) return <Link to="/subscribe" className={className}>{body}</Link>
@@ -80,22 +82,23 @@ function ProjectCard({ project, completed, unlocked, premiumLocked, isPremium })
 function ProjectSection({ title, description, projects, completedIds, lessonsDone, subscriptionActive }) {
   return (
     <div>
-      <h3 className="font-display font-semibold text-2xl text-heading mb-2">{title}</h3>
-      <p className="text-body-text mb-5">{description}</p>
+      <h3 className="landing-heading-6 text-heading mb-2">{title}</h3>
+      <p className="landing-body-2 text-body-text mb-5">{description}</p>
       <div className="grid gap-4 sm:grid-cols-2">
-        {projects.map((project) => {
+        {projects.map((project, i) => {
           const completed = completedIds.has(project.id)
           const premiumLocked = lessonsDone && !completed && isPremiumKeyLocked(mlProjectKey(project.id), subscriptionActive)
           const unlocked = subscriptionActive || (lessonsDone && !premiumLocked)
           return (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              completed={completed}
-              unlocked={unlocked}
-              premiumLocked={premiumLocked}
-              isPremium={isPremiumKey(mlProjectKey(project.id))}
-            />
+            <Reveal as="div" key={project.id} index={i}>
+              <ProjectCard
+                project={project}
+                completed={completed}
+                unlocked={unlocked}
+                premiumLocked={premiumLocked}
+                isPremium={isPremiumKey(mlProjectKey(project.id))}
+              />
+            </Reveal>
           )
         })}
       </div>
@@ -110,51 +113,47 @@ function MlPath() {
   const doneLessonCount = mlLessons.filter((l) => completedIds.has(l.id)).length
 
   return (
-    <div className="bg-cream">
-      <div className="border-b border-heading/10">
-        <div className="max-w-4xl mx-auto px-8 py-4">
-          <Link to="/learn" className="inline-flex items-center gap-2 text-sm text-body-text hover:text-heading transition-colors">
+    <div className="redesigned-page bg-cream" style={heroStyle('ml')}>
+      <section className="relative overflow-hidden bg-hero-pattern">
+        <div className="relative max-w-4xl mx-auto px-8 pt-24 pb-16 sm:pt-28">
+          <Link to="/learn" className="flex w-fit items-center gap-2 landing-body-6 text-white/70 hover:text-white transition-colors mb-8">
             <ArrowLeft className="h-4 w-4" /> All learning paths
           </Link>
-        </div>
-      </div>
 
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="relative max-w-4xl mx-auto px-8 pt-16 pb-16">
-          <span className="inline-flex items-center gap-2 text-xs font-medium text-heading bg-surface border border-heading/10 px-3 py-1.5 rounded-full mb-8 shadow-sm">
-            <Award className="h-3.5 w-3.5 text-primary-accent" />
+          <span className="inline-flex items-center gap-2 landing-button-xsm text-white bg-white/10 border border-white/20 px-3 py-1.5 rounded-full mb-8">
+            <Target className="h-3.5 w-3.5" />
             Predictive Modeling
           </span>
 
-          <h1 className="font-display font-semibold text-5xl md:text-6xl leading-[1.05] mb-6">
-            <span className="text-heading/60">Go from clean data</span>
+          <h1 className="landing-heading-1 leading-[1.05] mb-6 max-w-[680px]">
+            <span className="text-white">Go from clean data</span>
             <br />
-            <span className="text-primary-accent">to a model you can trust.</span>
+            <span className="text-white">to a model you can trust.</span>
           </h1>
 
-          <p className="text-body-text max-w-lg leading-relaxed mb-6">
+          <p className="landing-body-2 text-white/75 max-w-lg leading-relaxed mb-6">
             5 short lessons on the real workflow — split, fit, evaluate honestly — then straight back into the same
             8 messy datasets from the EDA path, now with a prediction target each.
           </p>
 
-          <p className="text-sm text-body-text">
-            <span className="font-semibold text-heading">{doneLessonCount}</span> of {mlLessons.length} lessons complete
+          <p className="landing-body-6 text-white/75">
+            <span className="font-semibold text-white">{doneLessonCount}</span> of {mlLessons.length} lessons complete
           </p>
         </div>
       </section>
 
-      <section className="max-w-4xl mx-auto px-8 pb-12">
-        <p className="text-xs font-semibold text-accent-dark tracking-widest uppercase mb-3">Start here</p>
-        <h2 className="font-display font-semibold text-3xl text-heading mb-6">The workflow, in 5 lessons.</h2>
+      <section className="max-w-4xl mx-auto px-8 pt-16 pb-12">
+        <p className="landing-caption-3 text-page-accent tracking-widest uppercase mb-3">Start here</p>
+        <h2 className="landing-heading-5 text-heading mb-6">The workflow, in 5 lessons.</h2>
         <div className="flex flex-col gap-3">
-          {mlLessons.map((lesson) => (
-            <LessonRow
-              key={lesson.id}
-              lesson={lesson}
-              completed={completedIds.has(lesson.id)}
-              unlocked={subscription.isActive || isLessonUnlocked(lesson.id, completedIds)}
-            />
+          {mlLessons.map((lesson, i) => (
+            <Reveal as="div" key={lesson.id} index={i}>
+              <LessonRow
+                lesson={lesson}
+                completed={completedIds.has(lesson.id)}
+                unlocked={subscription.isActive || isLessonUnlocked(lesson.id, completedIds)}
+              />
+            </Reveal>
           ))}
         </div>
       </section>
@@ -162,7 +161,7 @@ function MlPath() {
       <section className="max-w-4xl mx-auto px-8 pb-24 flex flex-col gap-14">
         <ProjectSection
           title="Guided projects"
-          description="Numbered steps to follow, on real data — not auto-graded, just structured guidance. Mark each one complete yourself."
+          description="Numbered steps to follow, on real data — with no automatic grading, just structured guidance. Mark each one complete yourself."
           projects={mlGuidedProjects}
           completedIds={completedIds}
           lessonsDone={lessonsDone}
