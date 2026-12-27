@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { gitLessonById, gitSections, gitTierById, gitTierLessons } from '../../data/git/index.js'
+import { gitLessonById, gitSections, gitTierById, gitTierLessons, gitTiers } from '../../data/git/index.js'
+import { heroStyle, tierTint } from '../../data/pathColors'
 import { isLessonUnlocked, nextLessonAfter } from '../../lib/gitAccess'
 import { useSubscription } from '../../lib/useSubscription'
 import { isPremiumKeyLocked, gitTierKey } from '../../lib/premiumAccess'
@@ -12,7 +13,7 @@ import { useCompletedLessons } from '../../lib/useCompletedLessons'
 import Markdown from '../../components/Markdown'
 import ConceptCheck from '../../components/python/ConceptCheck'
 import { GitFeedback, GitWalkthrough, GitWorkbench } from '../../components/git/GitWorkbench'
-import { ArrowLeft, ArrowRight, GitBranch, Lightbulb } from '../../components/icons'
+import { ArrowLeft, ArrowRight, GitBranch, Lightbulb } from '@phosphor-icons/react'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -22,11 +23,11 @@ function LessonHeading({ tier, lesson, section, large = false }) {
   return (
     <>
       <div className="flex items-center gap-3 mb-6">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl text-[#1c1c1a]" style={{ backgroundColor: tier.color }}>
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl text-neutral-900" style={{ backgroundColor: tierTint(tier.number - 1, gitTiers.length) }}>
           <GitBranch className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-accent-dark">
+          <p className="text-xs font-semibold tracking-widest uppercase text-page-accent">
             Git · {tier.name} / Lesson {pad(lesson.number)}
           </p>
           <p className="text-sm text-body-text">{section.title}</p>
@@ -140,7 +141,7 @@ function LessonView() {
   const total = gitTierLessons(tier.id).length
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('git')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/git" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -167,7 +168,7 @@ function LessonView() {
               aria-controls={`panel-${t.id}`}
               onClick={() => setTab(t.id)}
               className={`-mb-px whitespace-nowrap border-b-2 py-3.5 text-sm font-semibold transition-colors ${
-                tab === t.id ? 'border-primary-accent text-heading' : 'border-transparent text-body-text hover:text-heading'
+                tab === t.id ? 'border-page-accent text-heading' : 'border-transparent text-body-text hover:text-heading'
               }`}
             >
               {t.label}
@@ -236,7 +237,7 @@ function LessonView() {
               if (!canProceed) e.preventDefault()
             }}
             className={`flex items-center gap-2 font-semibold transition-colors ${
-              canProceed ? 'text-heading hover:text-primary-accent' : 'text-body-text opacity-50 cursor-not-allowed'
+              canProceed ? 'text-heading hover:text-page-accent' : 'text-body-text opacity-50 cursor-not-allowed'
             }`}
           >
             {nextLabel} <ArrowRight className="h-4 w-4" />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { edaLessonById } from '../../data/eda/index.js'
+import { heroStyle, tierTint } from '../../data/pathColors'
 import { isLessonUnlocked, nextLessonAfter } from '../../lib/edaAccess'
 import { useSubscription } from '../../lib/useSubscription'
 import { loadEdaDoc } from '../../lib/edaDocs'
@@ -16,7 +17,7 @@ import PythonOutput from '../../components/python/PythonOutput'
 import ConceptCheck from '../../components/python/ConceptCheck'
 import PythonEditor from '../../components/editor/PythonEditor'
 import { StatusPill } from '../../components/python/PyChallengeParts'
-import { ArrowLeft, ArrowRight, CircleAlert, CircleCheck, Eye, Lightbulb, Play, RotateCcw, Terminal } from '../../components/icons'
+import { ArrowLeft, ArrowRight, WarningCircle, CheckCircle, Eye, Lightbulb, Play, ArrowCounterClockwise, Terminal } from '@phosphor-icons/react'
 
 const pad = (n) => String(n).padStart(2, '0')
 const practiceProgressId = (lessonId) => `eda-practice:${lessonId}`
@@ -25,11 +26,11 @@ function LessonHeading({ lesson, large = false }) {
   return (
     <>
       <div className="flex items-center gap-3 mb-6">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl text-[#1c1c1a]" style={{ backgroundColor: '#f6e3b4' }}>
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl text-neutral-900" style={{ backgroundColor: tierTint(0, 1) }}>
           <Eye className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-accent-dark">EDA · Lesson {pad(lesson.number)}</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-page-accent">EDA · Lesson {pad(lesson.number)}</p>
         </div>
       </div>
       <h1 className={`font-display font-semibold text-heading leading-[1.15] mb-5 ${large ? 'text-4xl md:text-5xl' : 'text-3xl'}`}>{lesson.title}</h1>
@@ -161,7 +162,7 @@ function PracticeTab({ lesson, onPassed }) {
                 disabled={!!busy}
                 className="flex items-center gap-1.5 text-sm font-medium text-heading border border-heading/10 rounded-lg px-3.5 py-2 hover:bg-heading/5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset
+                <ArrowCounterClockwise className="h-3.5 w-3.5" /> Reset
               </button>
               {busy && (
                 <button
@@ -191,7 +192,7 @@ function PracticeTab({ lesson, onPassed }) {
 
         {error && (
           <div className="flex items-start gap-3 rounded-2xl border border-wrong/20 bg-wrong/5 p-5 mb-6">
-            <CircleAlert className="h-5 w-5 text-wrong shrink-0" />
+            <WarningCircle className="h-5 w-5 text-wrong shrink-0" />
             <div className="min-w-0">
               <p className="font-semibold text-heading mb-1">Something went wrong.</p>
               <p className="text-sm text-body-text break-words">{error}</p>
@@ -201,7 +202,7 @@ function PracticeTab({ lesson, onPassed }) {
 
         {!error && output && (
           <div className="mb-6 rounded-2xl border border-heading/10 bg-surface p-6">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-accent-dark">Output</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-page-accent">Output</p>
             <PythonOutput output={output} showTime={false} />
           </div>
         )}
@@ -210,9 +211,9 @@ function PracticeTab({ lesson, onPassed }) {
           <div className="mb-6 rounded-2xl border border-heading/10 bg-surface p-6">
             <div className="flex items-start gap-3 mb-4">
               {samplesOk ? (
-                <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
               ) : (
-                <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
               )}
               <div>
                 <p className="font-semibold text-heading">{samplesOk ? 'Matches the samples.' : 'Not quite. Compare your results with the expected ones.'}</p>
@@ -252,9 +253,9 @@ function PracticeTab({ lesson, onPassed }) {
           <div className="rounded-2xl border border-heading/10 bg-surface p-6">
             <div className="flex items-start gap-3 mb-4">
               {allPassed ? (
-                <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
               ) : (
-                <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
               )}
               <div>
                 <p className="font-semibold text-heading">{allPassed ? 'All test cases passed. Lesson complete.' : 'Not quite. Some test cases failed.'}</p>
@@ -335,7 +336,7 @@ function LessonView() {
   const canProceed = completedIds.has(lesson.id)
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('eda')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/eda" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -360,7 +361,7 @@ function LessonView() {
               aria-controls={`panel-${t.id}`}
               onClick={() => setTab(t.id)}
               className={`-mb-px whitespace-nowrap border-b-2 py-3.5 text-sm font-semibold transition-colors ${
-                tab === t.id ? 'border-primary-accent text-heading' : 'border-transparent text-body-text hover:text-heading'
+                tab === t.id ? 'border-page-accent text-heading' : 'border-transparent text-body-text hover:text-heading'
               }`}
             >
               {t.label}
@@ -429,7 +430,7 @@ function LessonView() {
               if (!canProceed) e.preventDefault()
             }}
             className={`flex items-center gap-2 font-semibold transition-colors ${
-              canProceed ? 'text-heading hover:text-primary-accent' : 'text-body-text opacity-50 cursor-not-allowed'
+              canProceed ? 'text-heading hover:text-page-accent' : 'text-body-text opacity-50 cursor-not-allowed'
             }`}
           >
             {nextLabel} <ArrowRight className="h-4 w-4" />

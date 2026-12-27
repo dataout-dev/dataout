@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { pyLessonById, pyTierById, pyTierLessons, pySections } from '../../data/python/index.js'
+import { pyLessonById, pyTierById, pyTierLessons, pySections, pyTiers } from '../../data/python/index.js'
+import { heroStyle, tierTint } from '../../data/pathColors'
 import { isLessonUnlocked, nextLessonAfter } from '../../lib/pythonAccess'
 import { useSubscription } from '../../lib/useSubscription'
 import { isPremiumKeyLocked, pythonTierKey } from '../../lib/premiumAccess'
@@ -19,7 +20,7 @@ import PythonOutput from '../../components/python/PythonOutput'
 import ConceptCheck from '../../components/python/ConceptCheck'
 import PythonEditor from '../../components/editor/PythonEditor'
 import { PyCodePanel, PyFeedback, PyWalkthrough, StatusPill } from '../../components/python/PyChallengeParts'
-import { ArrowLeft, ArrowRight, Check, CircleAlert, CircleCheck, CodeIcon, Lightbulb, Play, RotateCcw, Terminal } from '../../components/icons'
+import { ArrowLeft, ArrowRight, Check, WarningCircle, CheckCircle, Code, Lightbulb, Play, ArrowCounterClockwise, Terminal } from '@phosphor-icons/react'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -30,11 +31,11 @@ function LessonHeading({ tier, lesson, section, large = false }) {
   return (
     <>
       <div className="flex items-center gap-3 mb-6">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl text-[#1c1c1a]" style={{ backgroundColor: tier.color }}>
-          <CodeIcon className="h-5 w-5" />
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl text-neutral-900" style={{ backgroundColor: tierTint(tier.number - 1, pyTiers.length) }}>
+          <Code className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-accent-dark">
+          <p className="text-xs font-semibold tracking-widest uppercase text-page-accent">
             Python · {tier.name} / Lesson {pad(lesson.number)}
           </p>
           <p className="text-sm text-body-text">{section.title}</p>
@@ -183,7 +184,7 @@ function PracticeTab({ lesson, tier, section, onPassed, onOpenReal }) {
                 disabled={!!busy}
                 className="flex items-center gap-1.5 text-sm font-medium text-heading border border-heading/10 rounded-lg px-3.5 py-2 hover:bg-heading/5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset
+                <ArrowCounterClockwise className="h-3.5 w-3.5" /> Reset
               </button>
               {busy && (
                 <button
@@ -213,7 +214,7 @@ function PracticeTab({ lesson, tier, section, onPassed, onOpenReal }) {
 
         {error && (
           <div className="flex items-start gap-3 rounded-2xl border border-wrong/20 bg-wrong/5 p-5 mb-6">
-            <CircleAlert className="h-5 w-5 text-wrong shrink-0" />
+            <WarningCircle className="h-5 w-5 text-wrong shrink-0" />
             <div className="min-w-0">
               <p className="font-semibold text-heading mb-1">Something went wrong.</p>
               <p className="text-sm text-body-text break-words">{error}</p>
@@ -223,7 +224,7 @@ function PracticeTab({ lesson, tier, section, onPassed, onOpenReal }) {
 
         {!error && output && (
           <div className="mb-6 rounded-2xl border border-heading/10 bg-surface p-6">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-accent-dark">Output</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-page-accent">Output</p>
             <PythonOutput output={output} showTime={false} />
           </div>
         )}
@@ -232,9 +233,9 @@ function PracticeTab({ lesson, tier, section, onPassed, onOpenReal }) {
           <div className="mb-6 rounded-2xl border border-heading/10 bg-surface p-6">
             <div className="flex items-start gap-3 mb-4">
               {samplesOk ? (
-                <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
               ) : (
-                <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
               )}
               <div>
                 <p className="font-semibold text-heading">
@@ -280,9 +281,9 @@ function PracticeTab({ lesson, tier, section, onPassed, onOpenReal }) {
           <div className="rounded-2xl border border-heading/10 bg-surface p-6">
             <div className="flex items-start gap-3 mb-4">
               {allPassed ? (
-                <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
               ) : (
-                <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
               )}
               <div>
                 <p className="font-semibold text-heading">
@@ -337,7 +338,7 @@ function RealChallenge({ lesson, index, challenge: real, total, onSolved }) {
   return (
     <div className="grid lg:grid-cols-[380px_1fr] gap-10 w-full items-start">
       <div className="text-left">
-        <p className="text-xs font-semibold tracking-widest uppercase text-accent-dark mb-3">
+        <p className="text-xs font-semibold tracking-widest uppercase text-page-accent mb-3">
           On real data{total > 1 ? ` · Challenge ${index + 1} of ${total}` : ''}
         </p>
         <h2 className="font-display font-semibold text-3xl text-heading leading-[1.15] mb-5">{real.title}</h2>
@@ -362,7 +363,7 @@ function RealChallenge({ lesson, index, challenge: real, total, onSolved }) {
       <div className="min-w-0">
         {challenge.progress.solved && (
           <div className="mb-6 flex items-center gap-2 rounded-2xl border border-correct/25 bg-correct/10 px-5 py-3 text-sm font-semibold text-correct">
-            <CircleCheck className="h-4 w-4 shrink-0" /> You solved this on real data.
+            <CheckCircle className="h-4 w-4 shrink-0" /> You solved this on real data.
           </div>
         )}
         <PyCodePanel challenge={challenge} given={real.given} />
@@ -390,7 +391,7 @@ function RealChallenges({ lesson }) {
               aria-selected={active === i}
               onClick={() => setActive(i)}
               className={`flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                active === i ? 'border-primary-accent bg-badge text-heading' : 'border-heading/10 text-body-text hover:bg-heading/5 hover:text-heading'
+                active === i ? 'border-page-accent bg-page-accent-soft text-heading' : 'border-heading/10 text-body-text hover:bg-heading/5 hover:text-heading'
               }`}
             >
               {solved[i] && <Check className="h-3.5 w-3.5 text-correct" />}
@@ -479,7 +480,7 @@ function LessonView() {
   const total = pyTierLessons(tier.id).length
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('python')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/python" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -509,7 +510,7 @@ function LessonView() {
                 if (t.id === 'real') setRealOpened(true)
               }}
               className={`-mb-px whitespace-nowrap border-b-2 py-3.5 text-sm font-semibold transition-colors ${
-                tab === t.id ? 'border-primary-accent text-heading' : 'border-transparent text-body-text hover:text-heading'
+                tab === t.id ? 'border-page-accent text-heading' : 'border-transparent text-body-text hover:text-heading'
               }`}
             >
               {t.label}
@@ -594,7 +595,7 @@ function LessonView() {
               if (!canProceed) e.preventDefault()
             }}
             className={`flex items-center gap-2 font-semibold transition-colors ${
-              canProceed ? 'text-heading hover:text-primary-accent' : 'text-body-text opacity-50 cursor-not-allowed'
+              canProceed ? 'text-heading hover:text-page-accent' : 'text-body-text opacity-50 cursor-not-allowed'
             }`}
           >
             {nextLabel} <ArrowRight className="h-4 w-4" />

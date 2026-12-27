@@ -4,6 +4,7 @@ import Markdown from '../../components/Markdown'
 import PythonCell from '../../components/notebook/PythonCell'
 import { PyCodePanel, PyFeedback } from '../../components/python/PyChallengeParts'
 import { mlProjectById } from '../../data/ml/index.js'
+import { heroStyle, tierTint } from '../../data/pathColors'
 import { isProjectUnlocked } from '../../lib/mlAccess'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../supabaseClient'
@@ -15,7 +16,7 @@ import { mountDataset, resetSession, runSnippet, warmUpPython } from '../../lib/
 import { isStopped } from '../../lib/workerClient'
 import { MAX_CELLS, newCell } from '../../lib/notebook'
 import { parsePyNotebook, serializePyNotebook } from '../../lib/pythonNotebook'
-import { ArrowLeft, Check, ChevronDown, CircleCheck, Lightbulb, Plus } from '../../components/icons'
+import { ArrowLeft, Check, CaretDown, CheckCircle, Lightbulb, Plus } from '@phosphor-icons/react'
 
 const notebookKey = (projectId) => `dataout-notebook-ml-project:${projectId}`
 
@@ -98,7 +99,7 @@ function VerifyPanel({ project }) {
             two valid modeling approaches can reasonably disagree.
           </p>
         </div>
-        <ChevronDown className={`h-4 w-4 shrink-0 text-caption transition-transform ${open ? 'rotate-180' : ''}`} />
+        <CaretDown className={`h-4 w-4 shrink-0 text-caption transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
@@ -298,7 +299,7 @@ function ProjectView({ project, completedIds, markCompleted, session }) {
   const markComplete = () => saveCompletion(project, session, markCompleted)
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('ml')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/ml" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -309,18 +310,18 @@ function ProjectView({ project, completedIds, markCompleted, session }) {
       </div>
 
       <div className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-12 w-full">
-        <div className="mb-8 rounded-2xl p-6" style={{ backgroundColor: '#cfe3f5' }}>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#57534e]">
+        <div className="mb-8 rounded-2xl p-6" style={{ backgroundColor: tierTint(0, 1) }}>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-neutral-700">
             {isGuided ? 'Guided project' : 'Unguided project'}
           </p>
-          <h1 className="font-display text-3xl font-semibold text-[#1c1c1a] md:text-4xl">{project.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#3f3b37]">{project.tagline}</p>
+          <h1 className="font-display text-3xl font-semibold text-neutral-900 md:text-4xl">{project.title}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-neutral-600">{project.tagline}</p>
         </div>
 
         {alreadyCompleted && (
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-correct/25 bg-correct/10 px-5 py-4">
             <p className="flex items-center gap-2 text-sm font-semibold text-correct">
-              <CircleCheck className="h-5 w-5 shrink-0" /> Project complete.
+              <CheckCircle className="h-5 w-5 shrink-0" /> Project complete.
             </p>
             <Link to="/learn/ml" className="flex items-center gap-2 rounded-lg bg-heading px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-heading/90">
               Back to the path
@@ -346,7 +347,7 @@ function ProjectView({ project, completedIds, markCompleted, session }) {
                   aria-selected={activeStep === i}
                   onClick={() => setActiveStep(i)}
                   className={`rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
-                    activeStep === i ? 'border-primary-accent bg-badge text-heading' : 'border-heading/10 text-body-text hover:bg-heading/5 hover:text-heading'
+                    activeStep === i ? 'border-page-accent bg-page-accent-soft text-heading' : 'border-heading/10 text-body-text hover:bg-heading/5 hover:text-heading'
                   }`}
                 >
                   Step {i + 1}
@@ -376,7 +377,7 @@ function ProjectView({ project, completedIds, markCompleted, session }) {
                     type="checkbox"
                     checked={checked.has(i)}
                     onChange={() => toggleCheck(i)}
-                    className="mt-0.5 accent-primary-accent"
+                    className="mt-0.5 accent-page-accent"
                   />
                   {item}
                 </label>

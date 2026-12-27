@@ -3,7 +3,8 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import Markdown from '../components/Markdown'
 import { Feedback, QueryPanel, SchemaCard, WalkthroughPanel } from '../components/challenge/ChallengeParts'
 import Cell from '../components/notebook/Cell'
-import { pathIndex, pathUrl, projectById, sqlPath, tierById } from '../data/lessons'
+import { pathIndex, pathUrl, projectById, sqlPath, tierById, tiers } from '../data/lessons'
+import { heroStyle, tierTint } from '../data/pathColors'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabaseClient'
 import { isStepUnlocked } from '../lib/lessonAccess'
@@ -15,7 +16,7 @@ import { useCompletedLessons } from '../lib/useCompletedLessons'
 import { fetchDatasetBytes, fetchManifest } from '../lib/datasets'
 import { createSqlClient, isStopped } from '../lib/sqlWorkerClient'
 import { loadSavedNotebook, newCell, saveNotebook } from '../lib/notebook'
-import { ArrowLeft, ArrowRight, Check, CircleCheck, Lightbulb, Plus, RotateCcw } from '../components/icons'
+import { ArrowLeft, ArrowRight, Check, CheckCircle, Lightbulb, Plus, ArrowCounterClockwise } from '@phosphor-icons/react'
 
 const partProgressId = (projectId, partId) => `project:${projectId}:${partId}`
 
@@ -39,7 +40,7 @@ function ProjectPart({ project, part, index, total, onSolved }) {
   return (
     <div className="grid lg:grid-cols-[380px_1fr] gap-10 items-start">
       <div className="text-left">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent-dark">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-page-accent">
           Part {index + 1} of {total}
         </p>
         <h2 className="font-display font-semibold text-3xl text-heading leading-[1.15] mb-5">{part.title}</h2>
@@ -57,7 +58,7 @@ function ProjectPart({ project, part, index, total, onSolved }) {
       <div className="min-w-0">
         {challenge.progress.solved && (
           <div className="mb-6 flex items-center gap-2 rounded-2xl border border-correct/25 bg-correct/10 px-5 py-3 text-sm font-semibold text-correct">
-            <CircleCheck className="h-4 w-4 shrink-0" /> This part is done.
+            <CheckCircle className="h-4 w-4 shrink-0" /> This part is done.
           </div>
         )}
         <QueryPanel challenge={challenge} />
@@ -93,7 +94,7 @@ function GuidedProjectView({ project, tier, completedIds, markCompleted, session
   const doneCount = solved.size
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('sql')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/sql" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -104,19 +105,19 @@ function GuidedProjectView({ project, tier, completedIds, markCompleted, session
       </div>
 
       <div className="flex-1 max-w-[1600px] mx-auto px-4 sm:px-8 py-10 sm:py-12 w-full">
-        <div className="mb-8 rounded-2xl p-6" style={{ backgroundColor: tier.color }}>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#57534e]">Guided project</p>
-          <h1 className="font-display text-3xl font-semibold text-[#1c1c1a] md:text-4xl">{project.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#3f3b37]">{project.tagline}</p>
+        <div className="mb-8 rounded-2xl p-6" style={{ backgroundColor: tierTint(tier.number - 1, tiers.length) }}>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-neutral-700">Guided project</p>
+          <h1 className="font-display text-3xl font-semibold text-neutral-900 md:text-4xl">{project.title}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-neutral-600">{project.tagline}</p>
 
           <div className="mt-5 max-w-md">
-            <div className="mb-1.5 flex justify-between text-xs font-semibold text-[#1c1c1a]">
+            <div className="mb-1.5 flex justify-between text-xs font-semibold text-neutral-900">
               <span>
                 {doneCount} / {project.parts.length} parts
               </span>
             </div>
             <div className="h-2.5 overflow-hidden rounded-full bg-white/60">
-              <div className="h-full rounded-full bg-[#1c1c1a]" style={{ width: `${(doneCount / project.parts.length) * 100}%` }} />
+              <div className="h-full rounded-full bg-neutral-900" style={{ width: `${(doneCount / project.parts.length) * 100}%` }} />
             </div>
           </div>
         </div>
@@ -131,7 +132,7 @@ function GuidedProjectView({ project, tier, completedIds, markCompleted, session
         {(allDone || alreadyCompleted) && (
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-correct/25 bg-correct/10 px-5 py-4">
             <p className="flex items-center gap-2 text-sm font-semibold text-correct">
-              <CircleCheck className="h-5 w-5 shrink-0" /> Project complete.{next && ' The next step is open.'}
+              <CheckCircle className="h-5 w-5 shrink-0" /> Project complete.{next && ' The next step is open.'}
             </p>
             <Link
               to={next ? pathUrl(next) : '/learn/sql'}
@@ -152,7 +153,7 @@ function GuidedProjectView({ project, tier, completedIds, markCompleted, session
               onClick={() => setActive(i)}
               className={`flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 active === i
-                  ? 'border-primary-accent bg-badge text-heading'
+                  ? 'border-page-accent bg-page-accent-soft text-heading'
                   : 'border-heading/10 text-body-text hover:bg-heading/5 hover:text-heading'
               }`}
             >
@@ -176,7 +177,7 @@ function GuidedProjectView({ project, tier, completedIds, markCompleted, session
             type="button"
             onClick={() => setActive((i) => Math.max(0, i - 1))}
             disabled={active === 0}
-            className="flex items-center gap-2 font-semibold text-heading transition-colors hover:text-primary-accent disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 font-semibold text-heading transition-colors hover:text-page-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" /> Previous part
           </button>
@@ -184,7 +185,7 @@ function GuidedProjectView({ project, tier, completedIds, markCompleted, session
             type="button"
             onClick={() => setActive((i) => Math.min(project.parts.length - 1, i + 1))}
             disabled={active === project.parts.length - 1}
-            className="flex items-center gap-2 font-semibold text-heading transition-colors hover:text-primary-accent disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex items-center gap-2 font-semibold text-heading transition-colors hover:text-page-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next part <ArrowRight className="h-4 w-4" />
           </button>
@@ -344,7 +345,7 @@ function UnguidedProjectView({ project, tier, completedIds, markCompleted, sessi
   const markComplete = () => saveCompletion(project, session, markCompleted)
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('sql')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/sql" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -355,16 +356,16 @@ function UnguidedProjectView({ project, tier, completedIds, markCompleted, sessi
       </div>
 
       <div className="flex-1 max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-12 w-full">
-        <div className="mb-8 rounded-2xl p-6" style={{ backgroundColor: tier.color }}>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-[#57534e]">Unguided project</p>
-          <h1 className="font-display text-3xl font-semibold text-[#1c1c1a] md:text-4xl">{project.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[#3f3b37]">{project.tagline}</p>
+        <div className="mb-8 rounded-2xl p-6" style={{ backgroundColor: tierTint(tier.number - 1, tiers.length) }}>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-neutral-700">Unguided project</p>
+          <h1 className="font-display text-3xl font-semibold text-neutral-900 md:text-4xl">{project.title}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-neutral-600">{project.tagline}</p>
         </div>
 
         {alreadyCompleted && (
           <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-correct/25 bg-correct/10 px-5 py-4">
             <p className="flex items-center gap-2 text-sm font-semibold text-correct">
-              <CircleCheck className="h-5 w-5 shrink-0" /> Project complete.{next && ' The next step is open.'}
+              <CheckCircle className="h-5 w-5 shrink-0" /> Project complete.{next && ' The next step is open.'}
             </p>
             <Link
               to={next ? pathUrl(next) : '/learn/sql'}
@@ -442,7 +443,7 @@ function UnguidedProjectView({ project, tier, completedIds, markCompleted, sessi
             className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-heading/10 px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-heading/5"
             title="Your notebook is saved automatically in this browser"
           >
-            <RotateCcw className="h-3.5 w-3.5" /> Saved automatically
+            <ArrowCounterClockwise className="h-3.5 w-3.5" /> Saved automatically
           </button>
         </div>
 
@@ -456,7 +457,7 @@ function UnguidedProjectView({ project, tier, completedIds, markCompleted, sessi
                     type="checkbox"
                     checked={checked.has(i)}
                     onChange={() => toggleCheck(i)}
-                    className="mt-0.5 accent-[var(--color-primary-accent)]"
+                    className="mt-0.5 accent-[var(--color-page-accent)]"
                   />
                   {item}
                 </label>

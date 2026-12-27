@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { lessonById, pathIndex, pathUrl, sqlPath, tierById } from '../data/lessons'
+import { lessonById, pathIndex, pathUrl, sqlPath, tierById, tiers } from '../data/lessons'
+import { heroStyle, tierTint } from '../data/pathColors'
 import { formatQueryResult, resultsMatch } from '../lib/sqlHelpers'
 import { isStopped, sharedSql } from '../lib/sqlWorkerClient'
 import { useChallenge } from '../lib/useChallenge'
@@ -21,13 +22,13 @@ import {
   Database,
   Terminal,
   Play,
-  RotateCcw,
+  ArrowCounterClockwise,
   Table,
   Lightbulb,
   Check,
-  CircleCheck,
-  CircleAlert,
-} from '../components/icons'
+  CheckCircle,
+  WarningCircle,
+} from '@phosphor-icons/react'
 
 function InlineText({ text }) {
   const parts = text.split(/`([^`]+)`/g)
@@ -53,13 +54,13 @@ function LessonHeading({ tier, lesson, large = false }) {
     <>
       <div className="flex items-center gap-3 mb-6">
         <span
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-[#1c1c1a]"
-          style={{ backgroundColor: tier.color }}
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-neutral-900"
+          style={{ backgroundColor: tierTint(tier.number - 1, tiers.length) }}
         >
           <Database className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-xs font-semibold tracking-widest uppercase text-accent-dark">
+          <p className="text-xs font-semibold tracking-widest uppercase text-page-accent">
             SQL · {tier.name} / Lesson {String(lesson.number).padStart(2, '0')}
           </p>
           <p className="text-sm text-body-text">{lesson.topic}</p>
@@ -75,7 +76,7 @@ function LessonHeading({ tier, lesson, large = false }) {
         {lesson.titleAccent && (
           <>
             <br />
-            <span className="text-primary-accent">{lesson.titleAccent}</span>
+            <span className="text-page-accent">{lesson.titleAccent}</span>
           </>
         )}
       </h1>
@@ -97,7 +98,7 @@ function RealChallenge({ lesson, index, challenge: real, total, onSolved }) {
   return (
     <div className="grid lg:grid-cols-[380px_1fr] gap-10 w-full items-start">
       <div className="text-left">
-        <p className="text-xs font-semibold tracking-widest uppercase text-accent-dark mb-3">
+        <p className="text-xs font-semibold tracking-widest uppercase text-page-accent mb-3">
           On real data{total > 1 ? ` · Challenge ${index + 1} of ${total}` : ''}
         </p>
         <h2 className="font-display font-semibold text-3xl text-heading leading-[1.15] mb-5">{real.title}</h2>
@@ -115,7 +116,7 @@ function RealChallenge({ lesson, index, challenge: real, total, onSolved }) {
       <div className="min-w-0">
         {challenge.progress.solved && (
           <div className="mb-6 flex items-center gap-2 rounded-2xl border border-correct/25 bg-correct/10 px-5 py-3 text-sm font-semibold text-correct">
-            <CircleCheck className="h-4 w-4 shrink-0" /> You solved this on real data.
+            <CheckCircle className="h-4 w-4 shrink-0" /> You solved this on real data.
           </div>
         )}
         <QueryPanel challenge={challenge} />
@@ -146,7 +147,7 @@ function RealChallenges({ lesson }) {
               onClick={() => setActive(i)}
               className={`flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
                 active === i
-                  ? 'border-primary-accent bg-badge text-heading'
+                  ? 'border-page-accent bg-page-accent-soft text-heading'
                   : 'border-heading/10 text-body-text hover:bg-heading/5 hover:text-heading'
               }`}
             >
@@ -338,14 +339,14 @@ function LessonView() {
   const statusStyles = {
     READY: 'bg-cream text-body-text',
     CHECKING: 'bg-cream text-body-text',
-    'SAMPLE OK': 'bg-cream text-accent-dark',
+    'SAMPLE OK': 'bg-cream text-page-accent',
     PASSED: 'bg-correct/10 text-correct',
     RETRY: 'bg-wrong/10 text-wrong',
     ERROR: 'bg-wrong/10 text-wrong',
   }
 
   return (
-    <div className="bg-cream min-h-screen flex flex-col">
+    <div className="bg-cream min-h-screen flex flex-col" style={heroStyle('sql')}>
       <div className="border-b border-heading/10">
         <div className="max-w-[1600px] mx-auto px-8 py-4 flex items-center justify-between text-sm">
           <Link to="/learn/sql" className="flex items-center gap-2 text-body-text hover:text-heading transition-colors">
@@ -376,7 +377,7 @@ function LessonView() {
               }}
               className={`-mb-px whitespace-nowrap border-b-2 py-3.5 text-sm font-semibold transition-colors ${
                 tab === t.id
-                  ? 'border-primary-accent text-heading'
+                  ? 'border-page-accent text-heading'
                   : 'border-transparent text-body-text hover:text-heading'
               }`}
             >
@@ -482,7 +483,7 @@ function LessonView() {
                     <label
                       key={letter}
                       className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition-colors ${
-                        selected ? 'border-primary-accent bg-badge' : 'border-heading/10 hover:bg-heading/[0.02]'
+                        selected ? 'border-page-accent bg-page-accent-soft' : 'border-heading/10 hover:bg-heading/[0.02]'
                       }`}
                     >
                       <input
@@ -494,7 +495,7 @@ function LessonView() {
                           setChoice(letter)
                           setAnswer(null)
                         }}
-                        className="mt-0.5 accent-[var(--color-primary-accent)]"
+                        className="mt-0.5 accent-[var(--color-page-accent)]"
                       />
                       <span className="text-body-text">
                         <span className="mr-2 font-semibold text-heading">{letter}.</span>
@@ -522,9 +523,9 @@ function LessonView() {
                 }`}
               >
                 {answer === 'correct' ? (
-                  <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                  <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
                 ) : (
-                  <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                  <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
                 )}
                 <div>
                   <p className="font-semibold text-heading">{answer === 'correct' ? 'Correct.' : 'Not quite.'}</p>
@@ -575,7 +576,7 @@ function LessonView() {
                     onClick={handleReset}
                     className="flex items-center gap-1.5 text-sm font-medium text-heading border border-heading/10 rounded-lg px-3.5 py-2 hover:bg-heading/5 transition-colors"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" /> Reset
+                    <ArrowCounterClockwise className="h-3.5 w-3.5" /> Reset
                   </button>
                   {(running || submitting) && (
                     <button
@@ -605,7 +606,7 @@ function LessonView() {
 
             {error && (
               <div className="flex items-start gap-3 rounded-2xl border border-wrong/20 bg-wrong/5 p-5 mb-6">
-                <CircleAlert className="h-5 w-5 text-wrong shrink-0" />
+                <WarningCircle className="h-5 w-5 text-wrong shrink-0" />
                 <div className="min-w-0">
                   <p className="font-semibold text-heading mb-1">Something went wrong.</p>
                   <p className="text-sm text-body-text break-words">{error}</p>
@@ -617,9 +618,9 @@ function LessonView() {
               <div className="rounded-2xl border border-heading/10 bg-surface p-6 mb-6">
                 <div className="flex items-start gap-3 mb-1">
                   {isCorrect ? (
-                    <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                    <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
                   ) : (
-                    <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                    <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
                   )}
                   <div>
                     <p className="font-semibold text-heading">
@@ -670,9 +671,9 @@ function LessonView() {
               <div className="rounded-2xl border border-heading/10 bg-surface p-6">
                 <div className="flex items-start gap-3 mb-4">
                   {allPassed ? (
-                    <CircleCheck className="h-5 w-5 text-correct shrink-0 mt-0.5" />
+                    <CheckCircle className="h-5 w-5 text-correct shrink-0 mt-0.5" />
                   ) : (
-                    <CircleAlert className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
+                    <WarningCircle className="h-5 w-5 text-wrong shrink-0 mt-0.5" />
                   )}
                   <div>
                     <p className="font-semibold text-heading">
@@ -749,7 +750,7 @@ function LessonView() {
             aria-disabled={!canProceed}
             onClick={(e) => { if (!canProceed) e.preventDefault() }}
             className={`flex items-center gap-2 font-semibold transition-colors ${
-              canProceed ? 'text-heading hover:text-primary-accent' : 'text-body-text opacity-50 cursor-not-allowed'
+              canProceed ? 'text-heading hover:text-page-accent' : 'text-body-text opacity-50 cursor-not-allowed'
             }`}
           >
             {nextLabel} <ArrowRight className="h-4 w-4" />
