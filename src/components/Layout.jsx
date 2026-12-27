@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../supabaseClient'
@@ -100,10 +100,14 @@ function Layout() {
   const { session } = useAuth()
   const { pathname } = useLocation()
   const [openOn, setOpenOn] = useState(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [navHeight, setNavHeight] = useState(0)
+  const navRef = useRef(null)
   const menuOpen = openOn === pathname
   const onHero = HERO_ROUTES.has(pathname)
   const pathSubjectId = pathname.startsWith('/learn/') ? pathname.slice('/learn/'.length) : null
   const navHeroStyle = onHero ? heroStyle(pathSubjectId) : undefined
+  const solidHero = onHero && scrolled
   const navLinkClass = onHero
     ? 'text-white/75 text-sm hover:text-white transition-colors'
     : 'text-body-text text-sm hover:text-heading transition-colors'
@@ -117,12 +121,30 @@ function Layout() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const el = navRef.current
+    if (!el) return
+    const update = () => setNavHeight(el.offsetHeight)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
   return (
     <div className="min-h-screen bg-cream">
       <nav
+        ref={navRef}
         style={navHeroStyle}
-        className={`flex items-center justify-between px-4 py-4 sm:px-8 border-b ${
-          onHero ? 'absolute inset-x-0 top-0 z-30 border-white/10' : 'relative border-heading/10'
+        className={`fixed inset-x-0 top-0 z-30 flex items-center justify-between px-4 py-4 sm:px-8 border-b transition-colors ${
+          onHero ? `border-white/10 ${solidHero ? 'bg-hero' : ''}` : 'bg-cream border-heading/10'
         }`}
       >
         <Link to="/" className="flex items-center gap-2.5">
@@ -190,6 +212,7 @@ function Layout() {
 
         {menuOpen && <MobileMenu session={session} onNavigate={() => setOpenOn(null)} />}
       </nav>
+      {!onHero && <div style={{ height: navHeight }} aria-hidden="true" />}
       <Outlet />
 
       <footer className="border-t border-heading/10">
